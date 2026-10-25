@@ -1,8 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
   output   = "../prisma/generated/prisma"
@@ -227,13 +222,11 @@ model Variant {
   colorId   String
 
   sku String @unique
-
+  
   price    Int
   oldPrice Int?
-
-  stock Int @default(0)
-
-  size String
+  stock    Int    @default(0)
+  size     String
 
   isActive Boolean @default(true)
 
@@ -246,6 +239,7 @@ model Variant {
 
   cartItems CartItem[]
 
+  @@index([colorId, size])
   @@index([productId])
   @@index([size])
 }
@@ -290,13 +284,10 @@ model ProductColor {
   id String @id @default(cuid())
 
   productId String
-
   name String
-
   slug String
 
   product Product @relation(fields: [productId], references: [id])
-
   images   ProductImage[]
   variants Variant[]
 
