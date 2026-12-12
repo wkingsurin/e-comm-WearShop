@@ -3,9 +3,9 @@ import { queryKeys } from "../../lib/react-query/query-keys";
 import { getLastSeen } from "./api/client";
 
 export const lastSeenQueries = {
-    all: () =>
-        queryOptions({
-            queryKey: queryKeys.lastSeen,
-            queryFn: getLastSeen,
-        }),
+  all: () =>
+    queryOptions({
+      queryKey: queryKeys.lastSeen,
+      queryFn: getLastSeen,
+    }),
 };

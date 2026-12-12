@@ -3,13 +3,13 @@ import { addLastSeen } from "../api/client";
 import { queryKeys } from "@/lib/react-query/query-keys";
 
 export function useAddLastSeen() {
-    const queryClient = useQueryClient();
+  const queryClient = useQueryClient();
 
-    return useMutation({
-        mutationFn: addLastSeen,
+  return useMutation({
+    mutationFn: addLastSeen,
 
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: queryKeys.lastSeen });
-        },
-    });
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.lastSeen });
+    },
+  });
 }
