@@ -7,62 +7,71 @@ import QuickView from "../widgets/modal/quick-view/quick-view";
 import DialogModal from "../widgets/modal/dialog/dialog";
 
 const MODAL_COMPONENTS = {
-	QuickView: QuickView,
-	ConfirmModal: ConfirmModal,
-	DialogModal: DialogModal,
+  QuickView: QuickView,
+  ConfirmModal: ConfirmModal,
+  DialogModal: DialogModal,
 } as const;
 
 type ModalType = keyof typeof MODAL_COMPONENTS;
 
 export default function Overlay() {
-	const open = useUIStore((s) => s.overlay.open);
-	const modalContentType = useUIStore(
-		(s) => s.modal.contentType
-	) as ModalType | null;
+  const open = useUIStore((s) => s.overlay.open);
+  const modalContentType = useUIStore(
+    (s) => s.modal.contentType,
+  ) as ModalType | null;
 
-	const Content = modalContentType ? MODAL_COMPONENTS[modalContentType] : null;
+  const Content = modalContentType ? MODAL_COMPONENTS[modalContentType] : null;
 
-	const overlayRef = useRef<HTMLDivElement>(null);
-	const mouseDownTarget = useRef<EventTarget | null>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const mouseDownTarget = useRef<EventTarget | null>(null);
 
-	const closeModal = () => {
-		useUIStore.getState().updateOverlay({ open: false });
-		useUIStore.getState().changeModalType(null);
-	};
+  const closeModal = () => {
+    useUIStore.getState().updateOverlay({ open: false });
+    useUIStore.getState().changeModalType(null);
+  };
 
-	const handleMouseDown = (e: React.MouseEvent) => {
-		mouseDownTarget.current = e.target;
-	};
+  const handleMouseDown = (e: React.MouseEvent) => {
+    mouseDownTarget.current = e.target;
+  };
 
-	const handleMouseUp = (e: React.MouseEvent) => {
-		if (
-			mouseDownTarget.current === overlayRef.current &&
-			e.target === overlayRef.current
-		) {
-			closeModal();
-		}
+  const handleMouseUp = (e: React.MouseEvent) => {
+    if (
+      mouseDownTarget.current === overlayRef.current &&
+      e.target === overlayRef.current
+    ) {
+      closeModal();
+    }
 
-		mouseDownTarget.current = null;
-	};
+    mouseDownTarget.current = null;
+  };
 
-	useEffect(() => {
-		if (open) {
-			document.body.style.overflow = "hidden";
-		} else {
-			document.body.style.overflow = "";
-		}
-	}, [open]);
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
 
-	if (!open) return null;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        closeModal();
+      }
+    };
 
-	return (
-		<div
-			className="fixed bottom-0 z-10005 flex items-center justify-center w-full h-[100dvh] px-2 md:px-0 bg-black/25"
-			onMouseDown={handleMouseDown}
-			onMouseUp={handleMouseUp}
-			ref={overlayRef}
-		>
-			{Content && <Content />}
-		</div>
-	);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [open, closeModal]);
+
+  if (!open) return null;
+
+  return (
+    <div
+      className="fixed bottom-0 z-10005 flex items-center justify-center w-full h-[100dvh] px-2 md:px-0 bg-black/25"
+      onMouseDown={handleMouseDown}
+      onMouseUp={handleMouseUp}
+      ref={overlayRef}
+    >
+      {Content && <Content />}
+    </div>
+  );
 }

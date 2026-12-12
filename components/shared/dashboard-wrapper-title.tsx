@@ -1,13 +1,11 @@
 export default function DashboardWrapperTitle({
-    className,
-    title,
+  className,
+  title,
 }: {
-    className?: string;
-    title: string;
+  className?: string;
+  title: string;
 }) {
-    const style = className ? className : "default";
+  const style = className ? className : "default";
 
-    return (
-        <span className={`font-medium tracking-wider ${style}`}>{title}</span>
-    );
+  return <span className={`font-medium tracking-wider ${style}`}>{title}</span>;
 }
