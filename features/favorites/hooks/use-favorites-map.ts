@@ -4,9 +4,9 @@ import { favoriteQueries } from "@/features/favorites/query-options";
 import { useQuery } from "@tanstack/react-query";
 
 interface IProps {
-    enabled?: boolean;
+  enabled?: boolean;
 }
 
 export function useFavoritesMap({ enabled = true }: IProps = {}) {
-    return useQuery({ ...favoriteQueries.map(), enabled });
+  return useQuery({ ...favoriteQueries.map(), enabled });
 }
