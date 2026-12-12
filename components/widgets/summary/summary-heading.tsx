@@ -1,9 +1,9 @@
 export default function SummaryHeading({ title }: { title: string }) {
-    return (
-        <div className="flex justify-between font-medium tracking-wide leading-5 font-medium text-black/75">
-            <span className="uppercase font-medium tracking-wide text-black/75">
-                {title}
-            </span>
-        </div>
-    );
+  return (
+    <div className="flex justify-between leading-5">
+      <span className="uppercase font-medium tracking-wide text-[#6B7280] text-xs">
+        {title}
+      </span>
+    </div>
+  );
 }

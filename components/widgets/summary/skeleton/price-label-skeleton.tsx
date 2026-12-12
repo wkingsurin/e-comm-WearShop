@@ -1,10 +1,18 @@
 import Skeleton from "@/components/shared/skeleton";
 
-export default function PriceLabelSkeleton() {
-    return (
-        <div className="flex justify-between">
-            <Skeleton className="w-[170px] h-5" />
-            <Skeleton className="w-[70px] h-5" />
-        </div>
-    );
+interface Props {
+  label: string;
+}
+
+export default function PriceLabelSkeleton({ label }: Props) {
+  return (
+    <div className="flex justify-between">
+      <div className="flex justify-between h-4 tracking-wider leading-5">
+        <span className="text-xs text-[#4B5563]">{label}</span>
+      </div>
+      <div className="flex items-center h-4">
+        <Skeleton className="w-16 h-3 rounded-full!" />
+      </div>
+    </div>
+  );
 }
