@@ -1,4 +1,4 @@
 export interface IMainProps {
-	auth?: boolean;
-	children: React.ReactNode;
+  auth?: boolean;
+  children: React.ReactNode;
 }

@@ -1,83 +1,84 @@
 import {
-    DeliveryMethod,
-    OrderStatus,
-    PaymentMethod,
+  DeliveryMethod,
+  OrderStatus,
+  PaymentMethod,
 } from "@/prisma/generated/prisma/enums";
 
 export interface IOrderCustomer {
-    name: string;
-    email: string;
+  name: string;
+  email: string;
 }
 
 export interface IOrderShipping {
-    address: string;
-    city: string;
-    country: string;
-    postalCode: string;
+  address: string;
+  city: string;
+  country: string;
+  postalCode: string;
 }
 
 export interface IOrderDelivery {
-    method: DeliveryMethod;
+  method: DeliveryMethod;
 }
 
 export interface IOrderPayment {
-    method: PaymentMethod;
-    isPaid: boolean;
+  method: PaymentMethod;
+  isPaid: boolean;
 }
 
 export interface IOrderItem {
-    id: string;
-    orderId: string;
-    productId: string;
-    variantId: string;
-    title: string;
-    sku: string;
-    price: number;
-    quantity: number;
-    selectedColor: string;
-    selectedSize: string;
-    image: string;
+  id: string;
+  orderId: string;
+  productId: string;
+  variantId: string;
+  title: string;
+  sku: string;
+  price: number;
+  quantity: number;
+  selectedColor: string;
+  selectedSize: string;
+  image: string;
+  brandName: string | null;
 }
 
 export interface IOrderTotals {
-    items: number;
-    discount: number;
-    delivery: number;
-    total: number;
+  items: number;
+  discount: number;
+  delivery: number;
+  total: number;
 }
 
 export interface IOrder {
-    id: string;
-    orderNumber: string;
-    createdAt: string;
-    updatedAt: string;
+  id: string;
+  orderNumber: string;
+  createdAt: string;
+  updatedAt: string;
 
-    customer: IOrderCustomer;
+  customer: IOrderCustomer;
 
-    shipping: IOrderShipping;
+  shipping: IOrderShipping;
 
-    items: IOrderItem[];
+  items: IOrderItem[];
 
-    currency: string;
+  currency: string;
 
-    totals: IOrderTotals;
+  totals: IOrderTotals;
 
-    status: OrderStatus;
+  status: OrderStatus;
 
-    payment: IOrderPayment;
-    delivery: IOrderDelivery;
+  payment: IOrderPayment;
+  delivery: IOrderDelivery;
 }
 
 export interface OrdersState {
-    ordersIds: Record<string, string>;
-    orders: Record<string, IOrder>;
-    _hasHydrated: boolean;
+  ordersIds: Record<string, string>;
+  orders: Record<string, IOrder>;
+  _hasHydrated: boolean;
 
-    setHydrated: (state: boolean) => void;
-    createOrder: (order: IOrder) => void;
-    removeOrder: (state: IOrder) => void;
+  setHydrated: (state: boolean) => void;
+  createOrder: (order: IOrder) => void;
+  removeOrder: (state: IOrder) => void;
 }
 
 export interface IOrderProps {
-    data: IOrder;
+  data: IOrder;
 }
