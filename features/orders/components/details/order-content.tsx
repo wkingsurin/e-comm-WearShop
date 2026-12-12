@@ -1,21 +1,18 @@
 import { IOrder } from "@/types/account/orders/orders.types";
-import OrderDelivery from "./order-delivery";
-import OrderProducts from "./order-products";
+import Tracking from "./tracking";
+import Delivery from "./delivery";
+import ProductsList from "./products-list";
 
 interface IProps {
-    order: IOrder;
+  order: IOrder;
 }
 
 export default function OrderContent({ order }: IProps) {
-    return (
-        <div className="flex flex-col gap-5">
-            <OrderDelivery
-                customer={order.customer}
-                delivery={order.delivery}
-                shipping={order.shipping}
-                status={order.status}
-            />
-            <OrderProducts items={order.items} currency={order.currency} />
-        </div>
-    );
+  return (
+    <div className="flex flex-col gap-5 w-full md:w-2/3">
+      <Tracking currentStatus={order.status} />
+      <Delivery />
+      <ProductsList data={order.items} />
+    </div>
+  );
 }

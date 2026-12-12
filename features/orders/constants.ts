@@ -3,81 +3,90 @@ import { IOrder } from "@/types/account/orders/orders.types";
 
 export const EMPTY_ORDERS: IOrder[] = [];
 export const EMPTY_ORDER: IOrder = {
-    id: "",
-    orderNumber: "",
-    createdAt: "",
-    updatedAt: "",
+  id: "",
+  orderNumber: "",
+  createdAt: "",
+  updatedAt: "",
 
-    customer: {
-        name: "",
-        email: "",
-    },
+  customer: {
+    name: "",
+    email: "",
+  },
 
-    shipping: {
-        address: "",
-        city: "",
-        country: "",
-        postalCode: "",
-    },
+  shipping: {
+    address: "",
+    city: "",
+    country: "",
+    postalCode: "",
+  },
 
-    items: [],
+  items: [],
 
-    currency: "",
+  currency: "",
 
-    totals: { items: 0, discount: 0, delivery: 0, total: 0 },
+  totals: { items: 0, discount: 0, delivery: 0, total: 0 },
 
-    status: "PENDING",
+  status: "PENDING",
 
-    payment: { method: "CARD", isPaid: false },
-    delivery: { method: "COURIER" },
+  payment: { method: "CARD", isPaid: false },
+  delivery: { method: "COURIER" },
 };
 
 export const ORDER_STATUS_TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
-    PENDING: [OrderStatus.PAID, OrderStatus.CANCELLED],
+  PENDING: [OrderStatus.PAID, OrderStatus.CANCELLED],
 
-    PAID: [OrderStatus.PROCESSING, OrderStatus.CANCELLED],
+  PAID: [OrderStatus.PROCESSING, OrderStatus.CANCELLED],
 
-    PROCESSING: [OrderStatus.SHIPPED, OrderStatus.CANCELLED],
+  PROCESSING: [OrderStatus.SHIPPED, OrderStatus.CANCELLED],
 
-    SHIPPED: [OrderStatus.DELIVERED],
+  SHIPPED: [OrderStatus.DELIVERED],
 
-    DELIVERED: [],
+  DELIVERED: [],
 
-    CANCELLED: [],
+  CANCELLED: [],
 };
 
 export function canChangeOrderStatus(current: OrderStatus, next: OrderStatus) {
-    return ORDER_STATUS_TRANSITIONS[current].includes(next);
+  return ORDER_STATUS_TRANSITIONS[current].includes(next);
 }
 
 export const ORDER_STATUS = {
-    PENDING: {
-        label: "Pending",
-        color: "bg-yellow-500/75",
-    },
+  PENDING: {
+    label: "Формируется",
+    color: "bg-[#FFFBEB] text-[#B45309]",
+    dotColor: "bg-[#F59E0B]",
+  },
 
-    PAID: {
-        label: "Paid",
-        color: "bg-blue-500/75",
-    },
+  PAID: {
+    label: "Оплачен",
+    color: "bg-[#ECFEFF] text-[#0E7490]",
+    dotColor: "bg-[#06B6D4]",
+  },
 
-    PROCESSING: {
-        label: "Processing",
-        color: "bg-indigo-500/75",
-    },
+  PROCESSING: {
+    label: "В обработке",
+    color: "bg-[#EEF2FF] text-[#4338CA]",
+    dotColor: "bg-[#6366F1]",
+  },
 
-    SHIPPED: {
-        label: "Shipped",
-        color: "bg-purple-500/75",
-    },
+  SHIPPED: {
+    label: "Отправлен",
+    color: "bg-[#EFF6FF] text-[#1D4ED8]",
+    dotColor: "bg-[#3B82F6]",
+  },
 
-    DELIVERED: {
-        label: "Delivered",
-        color: "bg-green-600/75",
-    },
+  DELIVERED: {
+    label: "Доставлен",
+    color: "bg-[#ECFDF5] text-[#047857]",
+    dotColor: "bg-[#10B981]",
+  },
 
-    CANCELLED: {
-        label: "Cancelled",
-        color: "bg-red-600/75",
-    },
-} satisfies Record<OrderStatus, { label: string; color: string }>;
+  CANCELLED: {
+    label: "Отменён",
+    color: "bg-[#FEF2F2] text-[#B91C1C]",
+    dotColor: "bg-[#EF4444]",
+  },
+} satisfies Record<
+  OrderStatus,
+  { label: string; color: string; dotColor: string }
+>;

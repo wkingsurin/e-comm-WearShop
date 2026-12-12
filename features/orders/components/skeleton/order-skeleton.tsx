@@ -2,12 +2,12 @@ import OrderContentSkeleton from "./order-content-skeleton";
 import OrderMenuSkeleton from "./order-menu-skeleton";
 
 export default function OrderSkeleton() {
-    return (
-        <div
-            className={`flex flex-col md:flex-row gap-3 w-full h-[189px] md:h-[214px] px-3 py-4 md:p-4 rounded-lg bg-[#F8F9FA] transition-brand`}
-        >
-            <OrderMenuSkeleton />
-            <OrderContentSkeleton />
-        </div>
-    );
+  return (
+    <div
+      className={`flex flex-col gap-4 w-full px-3 py-4 md:p-6 rounded-3xl bg-[#F8F9FA] border border-transparent [&>*:not(:last-child)]:pb-4 [&>*:not(:last-child)]:border-b-[1px] [&>*:not(:last-child)]:border-[#E5E7EB]/80 transition-brand`}
+    >
+      <OrderMenuSkeleton />
+      <OrderContentSkeleton />
+    </div>
+  );
 }
