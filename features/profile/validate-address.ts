@@ -1,12 +1,12 @@
 export default function ValidAddress(data: {
-    country: string;
-    city: string;
-    street: string;
-    postalCode: string;
+  country: string;
+  city: string;
+  street: string;
+  postalCode: string;
 }) {
-    if (data.country && data.city && data.street && data.postalCode) {
-        return true;
-    }
+  if (data.country && data.city && data.street && data.postalCode) {
+    return true;
+  }
 
-    return false;
+  return false;
 }
