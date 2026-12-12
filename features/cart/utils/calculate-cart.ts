@@ -1,14 +1,28 @@
 import { ICartItem } from "../types";
 
 export function calculateCart(items: ICartItem[]) {
-	let totalItems = 0;
+  let itemsCount = 0;
+  let totalPrice = 0;
+  let subtotalPrice = 0;
+  let totalDiscount = 0;
 
-	let subtotal = 0;
+  for (const item of items) {
+    itemsCount += item.quantity;
+    totalPrice +=
+      item.discountedPrice !== null
+        ? item.discountedPrice * item.quantity
+        : item.price * item.quantity;
+    subtotalPrice += item.price * item.quantity;
+    totalDiscount +=
+      item.discountedPrice !== null
+        ? item.discountedPrice * item.quantity
+        : item.price;
+  }
 
-	for (const item of items) {
-		totalItems += item.quantity;
-		subtotal += item.price * item.quantity;
-	}
-
-	return { totalItems, subtotal, total: subtotal };
+  return {
+    itemsCount,
+    subtotalPrice,
+    totalPrice,
+    totalDiscount: subtotalPrice - totalDiscount,
+  };
 }

@@ -1,59 +1,65 @@
 import { Prisma } from "@/prisma/generated/prisma/client";
 
 export interface ICartItem {
-	id: string;
-	cartItemId: string;
+  id: string;
+  cartItemId: string;
 
-	title: string;
-	slug: string;
+  title: string;
+  slug: string;
 
-	variantId: string;
-	sku: string;
+  variantId: string;
+  sku: string;
 
-	price: number;
-	oldPrice: number | null;
+  price: number;
+  oldPrice: number | null;
+  discountedPrice: number | null;
 
-	image: string;
+  image: string;
 
-	selectedColor: { id: string; value: string };
-	selectedSize: string;
+  selectedColor: { id: string; value: string };
+  selectedSize: string;
 
-	quantity: number;
-	maxStock: number;
+  quantity: number;
+  maxStock: number;
 
-	brandName: string;
-	categoryName: string;
+  brandName: string;
+  categoryName: string;
 
-	currency: string;
+  currency: string;
 
-	createdAt: Date;
+  createdAt: Date;
 }
 
 export interface ICart {
-	items: ICartItem[];
+  items: ICartItem[];
 
-	totalItems: number;
-	subtotal: number;
-	total: number;
+  itemsCount: number;
+  subtotalPrice: number;
+  totalPrice: number;
+  totalDiscount: number;
+  currency: string;
 }
 
 export interface AddToCartInput {
-	variantId: string;
-	quantity: number;
+  variantId: string;
+  quantity: number;
 
-	item: ICartItem;
+  item: ICartItem;
 }
 
 export type CartItemWithVariant = CartWithRelations["items"][number];
 
 export type CartWithRelations = Prisma.CartGetPayload<{
-	include: {
-		items: {
-			include: {
-				variant: {
-					include: { product: true; color: { include: { images: true } } };
-				};
-			};
-		};
-	};
+  include: {
+    items: {
+      include: {
+        variant: {
+          include: {
+            product: { include: { brand: true } };
+            color: { include: { images: true } };
+          };
+        };
+      };
+    };
+  };
 }>;

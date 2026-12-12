@@ -5,39 +5,41 @@ import { ICart } from "../types";
 import { calculateCart } from "../utils/calculate-cart";
 
 interface updateQuantityInput {
-	cartItemId: string;
-	quantity: number;
+  cartItemId: string;
+  quantity: number;
 }
 
 export function useUpdateQunatity() {
-	const queryClient = useQueryClient();
+  const queryClient = useQueryClient();
 
-	return useMutation({
-		mutationFn: ({ cartItemId, quantity }: updateQuantityInput) =>
-			updateQuantity(cartItemId, quantity),
+  return useMutation({
+    mutationFn: ({ cartItemId, quantity }: updateQuantityInput) =>
+      updateQuantity(cartItemId, quantity),
 
-		onMutate: async ({ cartItemId, quantity }) => {
-			await queryClient.cancelQueries({ queryKey: queryKeys.cart });
+    onMutate: async ({ cartItemId, quantity }) => {
+      await queryClient.cancelQueries({ queryKey: queryKeys.cart });
 
-			const previousCart = queryClient.getQueryData<ICart>(queryKeys.cart);
+      const previousCart = queryClient.getQueryData<ICart>(queryKeys.cart);
 
-			queryClient.setQueryData<ICart>(queryKeys.cart, (old) => {
-				if (!old) return old;
+      queryClient.setQueryData<ICart>(queryKeys.cart, (old) => {
+        if (!old) return old;
 
-				const items = old.items.map((item) =>
-					item.cartItemId === cartItemId ? { ...item, quantity } : item
-				);
+        const items = old.items.map((item) =>
+          item.cartItemId === cartItemId ? { ...item, quantity } : item,
+        );
 
-				return { items, ...calculateCart(items) };
-			});
+        return { ...old, items, ...calculateCart(items) };
+      });
 
-			return { previousCart };
-		},
+      return { previousCart };
+    },
 
-		onError: (_, __, context) => {
-			queryClient.setQueryData(queryKeys.cart, context?.previousCart);
-		},
+    onError: (_, __, context) => {
+      queryClient.setQueryData(queryKeys.cart, context?.previousCart);
+    },
 
-		onSuccess: (cart) => {queryClient.setQueryData(queryKeys.cart, cart)}
-	});
+    onSuccess: (cart) => {
+      queryClient.setQueryData(queryKeys.cart, cart);
+    },
+  });
 }

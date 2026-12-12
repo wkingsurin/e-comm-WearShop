@@ -5,35 +5,35 @@ import { ICart } from "../types";
 import { calculateCart } from "../utils/calculate-cart";
 
 export default function useRemoveItem() {
-	const queryClient = useQueryClient();
+  const queryClient = useQueryClient();
 
-	return useMutation({
-		mutationFn: removeItem,
+  return useMutation({
+    mutationFn: removeItem,
 
-		onMutate: async (cartItemId: string) => {
-			await queryClient.cancelQueries({ queryKey: queryKeys.cart });
+    onMutate: async (cartItemId: string) => {
+      await queryClient.cancelQueries({ queryKey: queryKeys.cart });
 
-			const previousCart = queryClient.getQueryData<ICart>(queryKeys.cart);
+      const previousCart = queryClient.getQueryData<ICart>(queryKeys.cart);
 
-			queryClient.setQueryData<ICart>(queryKeys.cart, (old) => {
-				if (!old) return old;
+      queryClient.setQueryData<ICart>(queryKeys.cart, (old) => {
+        if (!old) return old;
 
-				const items = old.items.filter(
-					(item) => item.cartItemId !== cartItemId
-				);
+        const items = old.items.filter(
+          (item) => item.cartItemId !== cartItemId,
+        );
 
-				return { items, ...calculateCart(items) };
-			});
+        return { ...old, items, ...calculateCart(items) };
+      });
 
-			return { previousCart };
-		},
+      return { previousCart };
+    },
 
-		onError: (_, __, context) => {
-			queryClient.setQueryData(queryKeys.cart, context?.previousCart);
-		},
+    onError: (_, __, context) => {
+      queryClient.setQueryData(queryKeys.cart, context?.previousCart);
+    },
 
-		onSettled: () => {
-			queryClient.invalidateQueries({ queryKey: queryKeys.cart });
-		},
-	});
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.cart });
+    },
+  });
 }

@@ -5,130 +5,134 @@ import { EMPTY_CART } from "../constants";
 import { calculateCart } from "../utils/calculate-cart";
 
 export async function addToCart(
-    cartId: string,
-    variantId: string,
-    quantity: number,
+  cartId: string,
+  variantId: string,
+  quantity: number,
 ) {
-    let cartItem = await prisma.cartItem.findUnique({
-        where: {
-            cartId_variantId: {
-                cartId: cartId,
-                variantId,
-            },
-        },
+  let cartItem = await prisma.cartItem.findUnique({
+    where: {
+      cartId_variantId: {
+        cartId: cartId,
+        variantId,
+      },
+    },
+  });
+
+  if (!cartItem) {
+    cartItem = await prisma.cartItem.create({
+      data: { cartId: cartId, variantId, quantity },
     });
 
-    if (!cartItem) {
-        cartItem = await prisma.cartItem.create({
-            data: { cartId: cartId, variantId, quantity },
-        });
+    return { cartItem };
+  }
 
-        return { cartItem };
-    }
+  await ensureEnoughStock(variantId, cartItem.quantity + 1);
 
-    await ensureEnoughStock(variantId, cartItem.quantity + 1);
-
-    return prisma.cartItem.update({
-        where: { id: cartItem.id },
-        data: {
-            quantity: {
-                increment: quantity,
-            },
-        },
-    });
+  return prisma.cartItem.update({
+    where: { id: cartItem.id },
+    data: {
+      quantity: {
+        increment: quantity,
+      },
+    },
+  });
 }
 
 export async function getCartItems(userId: string): Promise<ICart> {
-    const cart = await prisma.cart.findUnique({
-        where: { userId },
+  const cart = await prisma.cart.findUnique({
+    where: { userId },
+    include: {
+      items: {
+        orderBy: { createdAt: "desc" },
         include: {
-            items: {
-                orderBy: { createdAt: "desc" },
-                include: {
-                    variant: {
-                        include: {
-                            color: {
-                                select: {
-                                    id: true,
-                                    name: true,
-                                    slug: true,
-                                    images: {
-                                        take: 1,
-                                        select: { id: true, src: true },
-                                    },
-                                },
-                            },
-                            product: {
-                                select: {
-                                    brand: {
-                                        select: { name: true, slug: true },
-                                    },
-                                    category: {
-                                        select: { name: true, slug: true },
-                                    },
-                                    title: true,
-                                    currency: true,
-                                    slug: true,
-                                },
-                            },
-                        },
-                    },
+          variant: {
+            include: {
+              color: {
+                select: {
+                  id: true,
+                  name: true,
+                  slug: true,
+                  images: {
+                    take: 1,
+                    select: { id: true, src: true },
+                  },
                 },
+              },
+              product: {
+                select: {
+                  brand: {
+                    select: { name: true, slug: true },
+                  },
+                  category: {
+                    select: { name: true, slug: true },
+                  },
+                  title: true,
+                  currency: true,
+                  slug: true,
+                },
+              },
             },
+          },
         },
-    });
+      },
+    },
+  });
 
-    if (!cart) return EMPTY_CART;
+  if (!cart) return EMPTY_CART;
 
-    const items = cart.items.map(mapCartItem);
+  const items = cart.items.map(mapCartItem);
 
-    return { items, ...calculateCart(items) };
+  return { items, ...calculateCart(items), currency: "RUB" };
 }
 
 export async function updateQuantity(cartItemId: string, quantity: number) {
-    const item = await prisma.cartItem.findFirst({
-        where: { id: cartItemId },
-    });
+  const item = await prisma.cartItem.findFirst({
+    where: { id: cartItemId },
+  });
 
-    if (!item) {
-        throw new Error("Cart item not found");
-    }
+  if (!item) {
+    throw new Error("Cart item not found");
+  }
 
-    await ensureEnoughStock(item.variantId, quantity);
+  await ensureEnoughStock(item.variantId, quantity);
 
-    await prisma.cartItem.update({
-        where: { id: cartItemId },
-        data: { quantity },
-    });
+  await prisma.cartItem.update({
+    where: { id: cartItemId },
+    data: { quantity },
+  });
 
-    return { cartItemId, quantity };
+  return { cartItemId, quantity };
 }
 
 export async function removeItem(userId: string, cartItemId: string) {
-    const item = await prisma.cartItem.findFirst({
-        where: { id: cartItemId },
-    });
+  const item = await prisma.cartItem.findFirst({
+    where: { id: cartItemId },
+  });
 
-    if (!item) {
-        throw new Error("Cart item not found");
-    }
+  if (!item) {
+    throw new Error("Cart item not found");
+  }
 
-    await prisma.cartItem.delete({ where: { id: cartItemId } });
+  await prisma.cartItem.delete({ where: { id: cartItemId } });
+}
+
+export async function clearCart(userId: string) {
+  return prisma.cartItem.deleteMany({ where: { cart: { userId } } });
 }
 
 async function ensureEnoughStock(variantId: string, requestedQunatity: number) {
-    const variant = await prisma.variant.findUnique({
-        where: { id: variantId },
-        select: { stock: true },
-    });
+  const variant = await prisma.variant.findUnique({
+    where: { id: variantId },
+    select: { stock: true },
+  });
 
-    if (!variant) {
-        throw new Error("Variant not found");
-    }
+  if (!variant) {
+    throw new Error("Variant not found");
+  }
 
-    if (requestedQunatity > variant.stock) {
-        throw new Error("Not enough stock");
-    }
+  if (requestedQunatity > variant.stock) {
+    throw new Error("Not enough stock");
+  }
 
-    return variant;
+  return variant;
 }

@@ -1,10 +1,17 @@
-import Skeleton from "@/components/shared/skeleton";
 import SummarySkeleton from "@/components/widgets/summary/skeleton/summary-skeleton";
+import SummaryButton from "@/components/widgets/summary/summary-button";
+import AvailablePayments from "../available-payments";
 
 export default function CartSummarySkeleton() {
-    return (
-        <SummarySkeleton>
-            <Skeleton className="w-full h-[50px]" />
-        </SummarySkeleton>
-    );
+  const payments: { id: string; label: string; image: string }[] = [
+    { id: "1", label: "ЮКасса", image: "pay-1.png" },
+    { id: "2", label: "СБП", image: "pay-2.png" },
+  ];
+
+  return (
+    <SummarySkeleton title="Сводка корзины" promocode>
+      <SummaryButton text="Перейти к оплате" disabled onClick={() => {}} />
+      <AvailablePayments payments={payments} />
+    </SummarySkeleton>
+  );
 }
