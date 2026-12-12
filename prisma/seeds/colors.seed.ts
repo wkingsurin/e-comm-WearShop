@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { products } from "@/products";
+import { products } from "@/products-2";
 
 export default async function seedColors() {
 	const dbProducts = await prisma.product.findMany();

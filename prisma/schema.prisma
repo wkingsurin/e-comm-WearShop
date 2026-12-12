@@ -197,6 +197,7 @@ model OrderItem {
   variantId String
 
   title String
+  brandName String?
 
   sku String
 
@@ -225,6 +226,8 @@ model Variant {
   
   price    Int
   oldPrice Int?
+  discount Int?
+
   stock    Int    @default(0)
   size     String
 

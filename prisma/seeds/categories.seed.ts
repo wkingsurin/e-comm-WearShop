@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { products } from "@/products";
+import { products } from "@/products-2";
 
 export async function seedCategories() {
 	const categories = [

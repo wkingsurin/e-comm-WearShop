@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { products } from "@/products";
+import { products } from "@/products-2";
 
 export async function seedProducts() {
   const brands = await prisma.brand.findMany();
@@ -89,6 +89,8 @@ export async function seedProducts() {
         colorId: colorMap[variant.attributes.color],
 
         productId: createdProduct.id,
+
+        discount: variant.discount
       })),
     });
 
