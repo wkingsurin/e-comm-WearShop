@@ -1,95 +1,83 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import ShippingForm from "@/features/checkout/components/shipping-form/form";
 import { useUIStore } from "@/lib/store/ui.store";
-import { Clock4, MapPin, Truck, User } from "lucide-react";
+import { Calendar, MapPin, Pencil, User } from "lucide-react";
+import ShippingList from "./shipping-list";
+import ShippingListEmpty from "./shipping-list-empty";
 
 export default function Shipping({
-    shippingData,
-    customerName,
+  shippingData,
+  customerName,
 }: {
-    shippingData: {
-        country: string;
-        city: string;
-        address: string;
-        postalCode: string;
-    };
-    customerName: string;
+  shippingData: {
+    country: string;
+    city: string;
+    address: string;
+    postalCode: string;
+  };
+  customerName: string;
 }) {
-    const openDialog = useUIStore((s) => s.openDialog);
+  const openDialog = useUIStore((s) => s.openDialog);
 
-    // const initialCheckout = {
-    // 	address: "714 Green St, Apt 2B",
-    // 	city: "San Francisco",
-    // 	country: "United States",
-    // 	postalCode: "CA 94108",
-    // 	paymentMethod: null,
-    // };
+  const handleChange = () =>
+    openDialog({
+      title: "Адрес доставки",
+      content: <ShippingForm initialValues={shippingData} />,
+    });
 
-    const handleChange = () =>
-        openDialog({
-            title: "Change address",
-            content: <ShippingForm initialValues={shippingData} />,
-        });
+  const hasAddress =
+    shippingData.country &&
+    shippingData.address &&
+    shippingData.city &&
+    shippingData.postalCode;
 
-    const hasAddress =
-        shippingData.country &&
-        shippingData.address &&
-        shippingData.city &&
-        shippingData.postalCode;
+  function getFormattedAddress(data: {
+    country: string;
+    city: string;
+    address: string;
+    postalCode: string;
+  }) {
+    return `${data.address}, ${data.city}, ${data.postalCode}`;
+  }
 
-    return (
-        <div className="flex flex-col gap-3 min-h-[94px] bg-white rounded-xl px-3 py-6 md:p-6 hover:shadow-[0_0_12px_-3px_rgba(0,0,0,.1)] transition-brand">
-            <div className="flex items-center gap-3">
-                <span className="tracking-wide font-medium text-black/75 uppercase">
-                    Shipping
-                </span>
-                <div className="flex items-center gap-2 text-black/50 tracking-wider text-sm">
-                    <Clock4 className="size-4 stroke-[1px]" />
-                    <p>Standard delivery (3-5 days)</p>
-                </div>
-            </div>
+  const shippingList = [
+    { icon: User, label: "Получатель", value: customerName },
+    {
+      icon: MapPin,
+      label: "Адрес",
+      value: getFormattedAddress(shippingData),
+    },
+    { icon: Calendar, label: "Ожидаемая дата доставки", value: "26 - 30 Мая" },
+  ];
 
-            {hasAddress ? (
-                <div className="flex flex-col gap-2">
-                    <div className="flex items-center gap-3">
-                        <div className="flex items-center justify-center w-10 h-10 bg-[#F8F9FA] rounded-xl">
-                            <User className="size-5 stroke-black/50" />
-                        </div>
-                        <p className="leading-base tracking-wider w-[calc(100%-40px-12px)]">
-                            {customerName}
-                        </p>
-                    </div>
-                    <div className="flex items-center gap-3">
-                        <div className="flex items-center justify-center w-10 h-10 bg-[#F8F9FA] rounded-xl">
-                            <MapPin className="size-5 stroke-black/50" />
-                        </div>
-                        <p className="leading-base tracking-wider w-[calc(100%-40px-12px)]">
-                            {shippingData.address}, {shippingData.city},{" "}
-                            {shippingData.postalCode}
-                        </p>
-                    </div>
-                    <div className="flex items-center gap-3">
-                        <div className="flex items-center justify-center w-10 h-10 bg-[#F8F9FA] rounded-xl">
-                            <Truck className="size-5 stroke-black/50" />
-                        </div>
-                        <p className="leading-base tracking-wider w-[calc(100%-40px-12px)]">
-                            26 - 30 May
-                        </p>
-                    </div>
-                </div>
-            ) : (
-                <div className="flex flex-col items-start gap-2">
-                    <span>Not yet address</span>
-                    <Button
-                        className="h-7 px-4 rounded-[6px] text-sm bg-transparent text-black border-black hover:text-white"
-                        onClick={handleChange}
-                    >
-                        Add address
-                    </Button>
-                </div>
-            )}
+  return (
+    <section className="rounded-3xl bg-[#F9FAFB] border border-[#F3F4F6] p-3 md:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div className="flex items-center gap-2">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
+            Доставка
+          </h2>
+          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white border border-[#E5E7EB] text-[#4B5563]">
+            В течении 3–5 дней
+          </span>
         </div>
-    );
+
+        <button
+          onClick={handleChange}
+          type="button"
+          className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white border border-[#E5E7EB] text-xs font-medium text-[#374151] hover:bg-[#F3F4F6] hover:text-[#111827] transition-colors cursor-pointer"
+        >
+          <Pencil className="w-3 h-3" />
+          <span>Изменить</span>
+        </button>
+      </div>
+
+      {hasAddress ? (
+        <ShippingList data={shippingList} />
+      ) : (
+        <ShippingListEmpty customerName={customerName} />
+      )}
+    </section>
+  );
 }

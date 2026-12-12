@@ -3,39 +3,41 @@ import SummaryButton from "@/components/widgets/summary/summary-button";
 import { useCreateOrder } from "@/features/orders/hooks/use-create-order";
 
 interface ICheckoutSummary {
-    options: {
-        totalItems: number;
-        subtotal: number;
-        total: number;
-        currency: string;
-    };
+  options: {
+    itemsCount: number;
+    subtotalPrice: number;
+    totalPrice: number;
+    totalDiscount: number;
+    currency: string;
+  };
 }
 
 export default function CheckoutSummary({ options }: ICheckoutSummary) {
-    const { totalItems, subtotal, total, currency } = options;
+  const { itemsCount, subtotalPrice, totalPrice, totalDiscount, currency } =
+    options;
 
-    const { mutate, isPending } = useCreateOrder();
+  const { mutate: createOrder, isPending } = useCreateOrder();
 
-    const prices: { label: string; value: number }[] = [
-        { label: `Items (${totalItems})`, value: subtotal },
-        { label: `Shipping & Service`, value: 0 },
-        { label: `Discount`, value: 0 },
-        { label: `Tax`, value: 0 },
-    ];
+  const prices: { label: string; value: number }[] = [
+    { label: `Кол-во (${itemsCount})`, value: subtotalPrice },
+    { label: `Доставка и обслуживание`, value: 0 },
+    { label: `Общая скидка`, value: totalDiscount },
+  ];
 
-    return (
-        <Summary
-            title="Checkout summary"
-            prices={prices}
-            currency={currency}
-            totalPrice={total}
-        >
-            <SummaryButton
-                text="Place order"
-                disabled={isPending}
-                terms
-                onClick={() => mutate()}
-            />
-        </Summary>
-    );
+  return (
+    <Summary
+      title="Сводка заказа"
+      prices={prices}
+      currency={currency}
+      totalPrice={totalPrice}
+      promocode
+    >
+      <SummaryButton
+        text="Создать заказ"
+        disabled={isPending}
+        terms
+        onClick={() => createOrder()}
+      />
+    </Summary>
+  );
 }

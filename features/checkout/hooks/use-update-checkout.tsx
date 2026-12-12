@@ -4,33 +4,33 @@ import { queryKeys } from "@/lib/react-query/query-keys";
 import { ICheckout } from "../types";
 
 export function useUpdateCheckout() {
-	const queryClient = useQueryClient();
+  const queryClient = useQueryClient();
 
-	return useMutation({
-		mutationFn: updateCheckout,
+  return useMutation({
+    mutationFn: updateCheckout,
 
-		onMutate: async (data) => {
-			await queryClient.cancelQueries({ queryKey: queryKeys.checkout });
+    onMutate: async (data) => {
+      await queryClient.cancelQueries({ queryKey: queryKeys.checkout });
 
-			const previousCheckout = queryClient.getQueryData<ICheckout>(
-				queryKeys.checkout
-			);
+      const previousCheckout = queryClient.getQueryData<ICheckout>(
+        queryKeys.checkout,
+      );
 
-			queryClient.setQueryData<ICheckout>(queryKeys.checkout, (old) => {
-				if (!old) return old;
+      queryClient.setQueryData<ICheckout>(queryKeys.checkout, (old) => {
+        if (!old) return old;
 
-				return { ...old, ...data };
-			});
+        return { ...old, ...data };
+      });
 
-			return { previousCheckout };
-		},
+      return { previousCheckout };
+    },
 
-		onError: (_, __, context) => {
-			queryClient.setQueryData(queryKeys.checkout, context?.previousCheckout);
-		},
+    onError: (_, __, context) => {
+      queryClient.setQueryData(queryKeys.checkout, context?.previousCheckout);
+    },
 
-		onSettled: () => {
-			queryClient.invalidateQueries({ queryKey: queryKeys.checkout });
-		},
-	});
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.checkout });
+    },
+  });
 }

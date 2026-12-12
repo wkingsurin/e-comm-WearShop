@@ -5,62 +5,73 @@ import { ShippingSchema, ShippingValues } from "./shipping.schema";
 import FormProvider from "@/components/shared/form/form-provider";
 import { Button } from "@/components/ui/button";
 import { useUpdateCheckout } from "../../hooks/use-update-checkout";
+import { Check, Globe, MapPin, MapPinHouse, PackageCheck } from "lucide-react";
 
 export default function ShippingForm({
-	initialValues,
+  initialValues,
 }: {
-	initialValues: {
-		country: string;
-		city: string;
-		address: string;
-		postalCode: string;
-	};
+  initialValues: {
+    country: string;
+    city: string;
+    address: string;
+    postalCode: string;
+  };
 }) {
-	const { mutate: updateCheckout } = useUpdateCheckout();
+  const { mutate: updateCheckout } = useUpdateCheckout();
 
-	const form = useForm<ShippingValues>({
-		resolver: zodResolver(ShippingSchema),
-		defaultValues: initialValues,
-	});
+  const form = useForm<ShippingValues>({
+    resolver: zodResolver(ShippingSchema),
+    defaultValues: initialValues,
+  });
 
-	const onSubmit = (values: ShippingValues) => {
-		updateCheckout(values);
-	};
+  const onSubmit = (values: ShippingValues) => {
+    updateCheckout(values);
+  };
 
-	return (
-		<FormProvider
-			form={form}
-			onSubmit={onSubmit}
-			className="flex flex-col gap-5 items-end w-full"
-		>
-			<div className="flex flex-col gap-3 w-full">
-				<FormInput
-					name="address"
-					label="Address"
-					props={{ id: "address", type: "text" }}
-				/>
-				<FormInput
-					name="country"
-					label="Country"
-					props={{ id: "country", type: "text" }}
-				/>
-				<FormInput
-					name="city"
-					label="City"
-					props={{ id: "city", type: "text" }}
-				/>
-				<FormInput
-					name="postalCode"
-					label="Postal code"
-					props={{
-						id: "postalCode",
-						type: "text",
-					}}
-				/>
-			</div>
-			<Button type="submit" className="w-full md:w-1/2">
-				Save address
-			</Button>
-		</FormProvider>
-	);
+  return (
+    <FormProvider
+      form={form}
+      onSubmit={onSubmit}
+      className="flex flex-col gap-5 items-end w-full"
+    >
+      <div className="flex flex-col gap-3 w-full">
+        <FormInput
+          name="address"
+          label="Address"
+          props={{ id: "address", type: "text" }}
+          icon={MapPinHouse}
+        />
+        <FormInput
+          name="country"
+          label="Country"
+          props={{ id: "country", type: "text" }}
+          icon={Globe}
+        />
+        <FormInput
+          name="city"
+          label="City"
+          props={{ id: "city", type: "text" }}
+          icon={MapPin}
+        />
+        <FormInput
+          name="postalCode"
+          label="Postal code"
+          props={{
+            id: "postalCode",
+            type: "text",
+          }}
+          icon={PackageCheck}
+        />
+      </div>
+      <div className="w-full pt-4 mt-2 border-t border-[#F3F4F6] flex items-center justify-end gap-2.5">
+        <Button
+          type="submit"
+          className="h-10 px-5 rounded-full bg-[#111827] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 hover:bg-[#1F2937] transition-colors cursor-pointer"
+        >
+          <Check className="w-3.5 h-3.5" />
+          <span>Сохранить</span>
+        </Button>
+      </div>
+    </FormProvider>
+  );
 }

@@ -1,42 +1,53 @@
 "use client";
 
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { LucideIcon } from "lucide-react";
+import { Check, LucideIcon } from "lucide-react";
 
 interface IDeliveryMethod {
-    item: { id: string; label: string; icon: LucideIcon };
-    checked: boolean;
-    onClick: (methodId: string) => void;
+  item: { id: string; label: string; icon: LucideIcon };
+  selected: boolean;
+  onClick: (methodId: string) => void;
 }
 
 export default function DeliveryMethod({
-    item,
-    checked,
-    onClick,
+  item,
+  selected,
+  onClick,
 }: IDeliveryMethod) {
-    const Icon = item.icon;
+  const Icon = item.icon;
 
-    return (
-        <Label
-            htmlFor={item.label}
-            key={item.id}
-            className={`flex items-center gap-3 rounded-md border-[0.5px] px-3 border-black/10 w-full h-10 ${
-                checked ? "border-black" : "hover:border-black/25"
-            } transition-brand`}
+  return (
+    <button
+      key={item.id}
+      type="button"
+      onClick={() => onClick(item.id)}
+      className={`w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl text-left cursor-pointer ${
+        selected
+          ? "bg-white ring-2 border border-transparent ring-[#111827] shadow-2xs"
+          : "bg-white border border-[#E5E7EB] hover:border-[#D1D5DB]"
+      }`}
+    >
+      <div className="flex items-center gap-3 min-w-0">
+        <span
+          className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 ${
+            selected
+              ? "bg-[#111827] text-white"
+              : "border border-[#D1D5DB] bg-white"
+          }`}
         >
-            <Input
-                id={item.label}
-                name="delivery"
-                type="radio"
-                className="w-4 h-4"
-                checked={checked}
-                onClick={() => onClick(item.id)}
-            />
-            <div className="flex items-center justify-center gap-2">
-                <Icon className="size-4 stroke-[1px]" />
-                <span>{item.label}</span>
-            </div>
-        </Label>
-    );
+          {selected && <Check className="w-2.5 h-2.5" />}
+        </span>
+
+        <div className="w-8 h-8 rounded-xl bg-[#F3F4F6] flex items-center justify-center shrink-0">
+          <Icon className="w-4 h-4 text-[#374151]" />
+        </div>
+
+        <div className="min-w-0">
+          <div className="text-xs font-bold text-[#111827]">{item.label}</div>
+          <div className="text-[11px] text-[#6B7280] truncate">
+            {item.label}
+          </div>
+        </div>
+      </div>
+    </button>
+  );
 }

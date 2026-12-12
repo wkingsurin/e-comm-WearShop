@@ -7,54 +7,53 @@ import DeliveryMethod from "./delivery-method";
 import { MapPinned, PackageCheck, Truck } from "lucide-react";
 
 export default function DeliverySelector({
-    method,
+  method,
 }: {
-    method: ICheckout["deliveryMethod"];
+  method: ICheckout["deliveryMethod"];
 }) {
-    const { mutate: updateCheckout } = useUpdateCheckout();
+  const { mutate: updateCheckout } = useUpdateCheckout();
 
-    const payments = [
-        {
-            id: "1",
-            label: "Courier",
-            value: DELIVERY_METHOD.COURIER,
-            icon: Truck,
-        },
-        {
-            id: "2",
-            label: "Pick up",
-            value: DELIVERY_METHOD.PICKUP,
-            icon: MapPinned,
-        },
-        {
-            id: "3",
-            label: "Post",
-            value: DELIVERY_METHOD.POST,
-            icon: PackageCheck,
-        },
-    ];
+  const delivery = [
+    {
+      id: "1",
+      label: "Курьер",
+      value: DELIVERY_METHOD.COURIER,
+      icon: Truck,
+    },
+    {
+      id: "2",
+      label: "Самовывоз",
+      value: DELIVERY_METHOD.PICKUP,
+      icon: MapPinned,
+    },
+    {
+      id: "3",
+      label: "Почта",
+      value: DELIVERY_METHOD.POST,
+      icon: PackageCheck,
+    },
+  ];
 
-    return (
-        <div className="flex flex-col gap-4 w-full md:w-1/2 min-h-[94px] bg-white rounded-xl px-3 py-6 md:p-6 leading-5 hover:shadow-[0_0_12px_-3px_rgba(0,0,0,.1)] transition-brand">
-            <span className="tracking-wide font-medium text-black/75 uppercase">
-                Delivery method
-            </span>
-            <div className="flex flex-col gap-2">
-                {payments.map((item) => {
-                    const selected = item.value === method;
+  return (
+    <section className="rounded-3xl bg-[#F9FAFB] border border-[#F3F4F6] p-3 md:p-6">
+      <h2 className="text-xs font-semibold uppercase tracking-wider text-[#6B7280] mb-4">
+        Метод доставки
+      </h2>
 
-                    return (
-                        <DeliveryMethod
-                            key={item.id}
-                            item={item}
-                            checked={selected}
-                            onClick={() =>
-                                updateCheckout({ deliveryMethod: item.value })
-                            }
-                        />
-                    );
-                })}
-            </div>
-        </div>
-    );
+      <div className="space-y-2.5">
+        {delivery.map((item) => {
+          const selected = item.value === method;
+
+          return (
+            <DeliveryMethod
+              key={item.id}
+              item={item}
+              selected={selected}
+              onClick={() => updateCheckout({ deliveryMethod: item.value })}
+            />
+          );
+        })}
+      </div>
+    </section>
+  );
 }
