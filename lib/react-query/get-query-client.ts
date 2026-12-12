@@ -1,26 +1,32 @@
 import { QueryClient } from "@tanstack/react-query";
 
+const CACHE_TIME = 1000 * 60 * 60 * 24;
+
 function makeQueryClient() {
-	return new QueryClient({
-		defaultOptions: {
-			queries: {
-				staleTime: 60 * 1000,
-				refetchOnWindowFocus: false,
-			},
-		},
-	});
+  return new QueryClient({
+    defaultOptions: {
+      queries: {
+        staleTime: 0,
+        gcTime: CACHE_TIME,
+        refetchOnWindowFocus: false,
+      },
+    },
+  });
 }
 
-let browserQueryClient: QueryClient | undefined;
+const browserQueryClients = new Map<string, QueryClient>();
 
-export function getQueryClient() {
-	if (typeof window === "undefined") {
-		return makeQueryClient();
-	}
+export function getQueryClient(scope = "default") {
+  if (typeof window === "undefined") {
+    return makeQueryClient();
+  }
 
-	if (!browserQueryClient) {
-		browserQueryClient = makeQueryClient();
-	}
+  let queryClient = browserQueryClients.get(scope);
 
-	return browserQueryClient;
+  if (!queryClient) {
+    queryClient = makeQueryClient();
+    browserQueryClients.set(scope, queryClient);
+  }
+
+  return queryClient;
 }
