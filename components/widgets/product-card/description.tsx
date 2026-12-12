@@ -3,45 +3,71 @@ import { IProductDescriptionProps } from "@/types/components/widgets/product-car
 import { getColorById } from "@/lib/selectors/product.selectors";
 import Discount from "./discount";
 import { getItemPrices } from "@/lib/money/get-item-price";
+import { addLastSeen } from "@/features/last-seen/services/last-seen.service";
+import useUserProfile from "@/features/profile/hooks/use-user-profile";
 
 export default function Description({
-    data,
-    defaultVariant,
+  data,
+  defaultVariant,
 }: IProductDescriptionProps) {
-    const defaultColorId = defaultVariant.attributes.colorId;
-    const defaultColor = getColorById(data, defaultColorId)?.slug;
-    const defaultSize = defaultVariant.attributes.size;
+  const { data: userData } = useUserProfile();
 
-    const { formattedPrice, formattedOldPrice } = getItemPrices(
-        defaultVariant.price,
-        defaultVariant.oldPrice!,
-    );
+  const defaultColorId = defaultVariant.attributes.colorId;
+  const defaultColor = getColorById(data, defaultColorId)?.slug;
+  const defaultSize = defaultVariant.attributes.size;
 
-    return (
-        <div className="flex flex-col gap-3 px-3 pb-3 h-[95px]">
-            <div className="flex justify-between items-end">
-                <div className="flex items-end gap-1">
-                    <span className="font-bold tracking-wide leading-md">
-                        {formattedPrice}
-                    </span>
-                    <span className="font-medium text-sm text-black/35 line-through tracking-wide leading-md">
-                        {formattedOldPrice}
-                    </span>
-                </div>
-                <Discount value="-35%" />
-            </div>
-            <div className="flex flex-col gap-[6px] items-start leading-base text-sans uppercase tracking-wider">
-                <Link
-                    href={`/products/${data.slug}?color=${defaultColor}&size=${defaultSize}`}
-                    className="font-medium text-md tracking-wider leading-md hover:underline"
-                    draggable={false}
-                >
-                    {data.title}
-                </Link>
-                <span className="text-sm text-black/50 leading-base">
-                    {data.brand.name}
-                </span>
-            </div>
-        </div>
-    );
+  const { formattedPrice, formattedOldPrice } = getItemPrices(
+    defaultVariant.discountedPrice,
+    defaultVariant.price,
+    data.currency,
+  );
+
+  return (
+    <div className="flex flex-col gap-[6px] px-2 md:px-3 mb:pb-3 md:h-[84px]">
+      <div className="hidden md:flex justify-between">
+        <span className="text-xs text-[#6B7280] font-medium leading-[16px]">
+          {data.brand.name}
+        </span>
+        <span className="text-xs text-[#6B7280] font-medium leading-[16px]">
+          {data.category.name}
+        </span>
+      </div>
+      <div className="flex gap-1 items-center">
+        <span className="font-bold leading-base text-[#111827]">
+          {formattedPrice}
+        </span>
+        {data.variants[0].discount !== null && (
+          <span className="font-bold text-sm text-[#111827]/35 line-through leading-base">
+            {formattedOldPrice}
+          </span>
+        )}
+        {data.variants[0].discount !== null && (
+          <Discount value={"-" + String(data.variants[0].discount) + "%"} />
+        )}
+      </div>
+      <div className="flex flex-col gap-[6px] items-start leading-base text-sans uppercase tracking-wider">
+        <Link
+          href={`/products/${data.slug}?color=${defaultColor}&size=${defaultSize}`}
+          className="w-full font-semibold text-xs text-[#111827] tracking-wider leading-xl hover:underline"
+          draggable={false}
+          onClick={async () => {
+            if (!userData) return;
+
+            addLastSeen(userData.id, data.id);
+          }}
+        >
+          <p className="md:hidden">
+            {data.title.length > 20
+              ? `${data.title.slice(0, 20).trim()}...`
+              : data.title}
+          </p>
+          <p className="hidden md:block">
+            {data.title.length > 30
+              ? `${data.title.slice(0, 30).trim()}...`
+              : data.title}
+          </p>
+        </Link>
+      </div>
+    </div>
+  );
 }
