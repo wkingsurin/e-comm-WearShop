@@ -1,39 +1,55 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
 
 export default function CategoryNavigation() {
-	const [activeId, setActiveId] = useState<string>("1");
+  const pathname = usePathname();
+  const currentPage = pathname.split("/").pop();
 
-	const list: { id: string; label: string; text: string }[] = [
-		{ id: "1", label: "", text: "All" },
-		{ id: "2", label: "hoodies", text: "Hoodies" },
-		{ id: "3", label: "jeans", text: "Jeans" },
-		{ id: "4", label: "t-shirts", text: "T-Shirts" },
-		{ id: "5", label: "sneakers", text: "Sneakers" },
-		{ id: "6", label: "caps", text: "Caps" },
-	];
+  const list: { label: string; text: string }[] = [
+    { label: "", text: "Все категории" },
+    { label: "hoodies", text: "Худи" },
+    { label: "jeans", text: "Джинсы" },
+    {
+      label: "t-shirts",
+      text: "Футболки",
+    },
+    {
+      label: "sneakers",
+      text: "Кроссовки",
+    },
+    { label: "caps", text: "Кепки" },
+  ];
 
-	const changeCategory = (categoryId: string) => {
-		setActiveId((prevId) => (prevId === categoryId ? prevId : categoryId));
-	};
+  function getPageUrl(label: string) {
+    return label === "" ? `/` : `/products/${label}`;
+  }
 
-	return (
-		<nav className="hidden md:flex flex-wrap justify-between md:flex-nowrap md:justify-normal gap-3 text-black/50">
-			{list.map((item) => (
-				<Link
-					key={item.id}
-					href={`/products/${item.label}`}
-					className={`hover:text-black transition-brand ${
-						item.id === activeId ? "text-black" : "text-black/50"
-					}`}
-					onClick={() => changeCategory(item.id)}
-					prefetch={false}
-				>
-					{item.text}
-				</Link>
-			))}
-		</nav>
-	);
+  function getCorrectLabel(label: string) {
+    return label === "" ? "products" : label;
+  }
+
+  return (
+    <nav className="hidden md:flex flex-wrap justify-between md:flex-nowrap md:justify-normal gap-1 text-black/50 py-2">
+      {list.map((item, index) => {
+        const isFirst = currentPage === "" && index === 0;
+
+        return (
+          <Link
+            key={item.label}
+            href={getPageUrl(item.label)}
+            className={`flex items-center justify-center rounded-full px-3 h-7 text-xs font-medium transition-brand ${
+              currentPage === getCorrectLabel(item.label) || isFirst
+                ? "text-white bg-[#111827]"
+                : "text-black/50 hover:bg-[#f3f4f6] hover:text-black"
+            }`}
+            prefetch={false}
+          >
+            {item.text}
+          </Link>
+        );
+      })}
+    </nav>
+  );
 }
