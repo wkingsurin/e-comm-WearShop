@@ -5,17 +5,17 @@ import { Button } from "@base-ui/react/button";
 import { X } from "lucide-react";
 
 export default function CloseButton() {
-	const closeModal = () => {
-		useUIStore.getState().updateOverlay({ open: false });
-		useUIStore.getState().changeModalType(null);
-	};
+  const closeModal = () => {
+    useUIStore.getState().updateOverlay({ open: false });
+    useUIStore.getState().changeModalType(null);
+  };
 
-	return (
-		<Button
-			className="hidden md:flex absolute top-0 -right-[52px] items-center justify-center w-[40px] h-[40px] p-0 bg-white rounded-[50%] shadow-[0_0_9px_-3px_rgba(0,0,0,.10)] hover:bg-white hover:shadow-[0_0_12px_-3px_rgba(0,0,0,.25)] transition-brand"
-			onClick={closeModal}
-		>
-			<X className="size-4 stroke-[1.5px] stroke-black" />
-		</Button>
-	);
+  return (
+    <Button
+      className="hidden md:flex absolute top-6.5 right-7 items-center justify-center w-8 h-8 p-0 bg-white rounded-full bg-[#F3F4F6]! text-[#4B5563] hover:bg-[#E5E7EB]! hover:text-[#111827] transition-brand cursor-pointer"
+      onClick={closeModal}
+    >
+      <X className="size-4 stroke-[1.5px] stroke-black" />
+    </Button>
+  );
 }

@@ -1,18 +1,16 @@
 import { IModalProps } from "@/types/components/widgets/modal.types";
 import CloseButton from "./close-button";
 
-export default function Modal({ className, children }: IModalProps) {
-	const style = className ? className : "default";
-
-	return (
-		<div className={`relative w-full md:w-auto md:max-w-[720px] ${style}`}>
-			<div
-				className="w-full px-2 py-4 md:p-4 bg-white rounded-xl shadow-[0_0_12px_-3px_rgba(0,0,0,0.1)]"
-				onClick={(e) => e.stopPropagation()}
-			>
-				{children}
-			</div>
-			<CloseButton />
-		</div>
-	);
+export default function Modal({ className = "", children }: IModalProps) {
+  return (
+    <div className={`relative w-full md:w-auto ${className}`}>
+      <div
+        className="w-full p-6 md:p-7 bg-white rounded-3xl shadow-2xl border border-[#F3F4F6] overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {children}
+        <CloseButton />
+      </div>
+    </div>
+  );
 }

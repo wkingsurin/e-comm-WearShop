@@ -29,19 +29,19 @@ export default function Carousel({
     };
 
     return (
-        <div className="flex gap-3 max-w-[566px] w-full">
+        <div className="flex gap-3 max-w-[566px] w-full p-5">
             <CarouselSpacing
                 images={images}
                 activeIndex={activeImageIndex}
                 onSelect={selectImage}
             />
-            <div className="group/product relative flex items-center justify-center w-[480px] h-[640px] bg-[#F4F4F6] rounded-xl">
+            <div className="group/product relative flex items-center justify-center w-[480px] h-[640px] bg-[white] rounded-2xl">
                 <Image
-                    src={images[activeImageIndex].src}
+                    src={images[activeImageIndex]?.src ?? '/'}
                     alt={productTitle}
                     width={332}
                     height={480}
-                    className={`rounded-xl w-full h-full object-contain`}
+                    className={`rounded-xl w-[90%] h-[90%] object-contain`}
                 />
                 <Button
                     className={`absolute top-[calc(50%-16px)] left-3 flex w-8 h-8 rounded-[50%] bg-white opacity-0 hover:bg-white shadow-[0_0_9px_-3px_var(--black)]/50 ${
