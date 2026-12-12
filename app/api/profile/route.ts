@@ -27,7 +27,7 @@ export async function PATCH(request: Request) {
 
     const data = await request.json();
 
-    const profile = await updateUserProfile(session.user.id, data.name);
+    const profile = await updateUserProfile(session.user.id, data);
 
     return NextResponse.json(profile);
 }

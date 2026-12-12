@@ -1,4 +1,4 @@
-import { searchProducts } from "@/features/search/services/search.services";
+import { searchProducts } from "@/features/shared/search/services/search.services";
 import { NextResponse } from "next/server";
 
 export async function GET(request: Request) {
