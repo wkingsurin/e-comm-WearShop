@@ -4,18 +4,18 @@ import Menu from "@/features/menu/components/menu";
 import Main from "@/components/main";
 
 interface IProps {
-    children: React.ReactNode;
+  children: React.ReactNode;
 }
 
 export default async function MainLayout({ children }: IProps) {
-    return (
-        <>
-            <Header />
-            <Main>
-                {children}
-                <Menu />
-            </Main>
-            <Footer />
-        </>
-    );
+  return (
+    <>
+      <Header />
+      <Main>
+        {children}
+        <Menu />
+      </Main>
+      <Footer />
+    </>
+  );
 }
