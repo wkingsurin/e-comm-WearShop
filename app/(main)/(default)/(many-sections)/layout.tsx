@@ -5,19 +5,21 @@ import Main from "@/components/main";
 import LastSeenSection from "@/features/last-seen/components/last-seen-section";
 
 interface IProps {
-    children: React.ReactNode;
+  children: React.ReactNode;
 }
 
 export default async function MainLayout({ children }: IProps) {
-    return (
-        <>
-            <Header />
-            <Main>
-                {children}
-                <Menu />
-                <LastSeenSection />
-            </Main>
-            <Footer />
-        </>
-    );
+  return (
+    <>
+      <Header />
+      <Main>
+        <div className="flex flex-col gap-30 w-full">
+          {children}
+          <LastSeenSection />
+        </div>
+        <Menu />
+      </Main>
+      <Footer />
+    </>
+  );
 }

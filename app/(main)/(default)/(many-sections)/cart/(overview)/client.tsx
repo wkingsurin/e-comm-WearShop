@@ -1,0 +1,66 @@
+"use client";
+
+import DashboardWrapper from "@/components/shared/dashboard-wrapper";
+import Dummy from "@/components/shared/dummy";
+import { Lock, ShoppingBag } from "lucide-react";
+import { useCart } from "@/features/cart/hooks/use-cart";
+import { EMPTY_CART } from "@/features/cart/constants";
+import SellMenu from "@/features/cart/components/sell-menu";
+import CartItem from "@/features/cart/components/cart-item";
+import ProtectedState from "@/components/shared/protected-state";
+import CartSkeleton from "@/features/cart/components/skeleton/cart-skeleton";
+import { ICart } from "@/features/cart/types";
+
+export default function CartClient({
+  payments,
+  authorized,
+  initialData,
+}: {
+  payments: { id: string; label: string; image: string }[];
+  authorized: boolean;
+  initialData?: ICart;
+}) {
+  const { data: cart = EMPTY_CART, isPending } = useCart({
+    enabled: authorized,
+    initialData,
+  });
+
+  const items = cart.items ?? [];
+
+  if (!authorized) {
+    return (
+      <div
+        className={`flex ${!authorized && "items-center justify-center min-h-[598px]"} w-full`}
+      >
+        <ProtectedState
+          icon={Lock}
+          description="Войдите, что-бы сохранить свою корзину, отслеживать заказы и быстро совершать покупки"
+        />
+      </div>
+    );
+  }
+
+  if (isPending) {
+    return <CartSkeleton />;
+  }
+
+  return (
+    <div
+      className={`relative flex flex-col md:flex-row items-start gap-5 min-h-[430px] ${!authorized && "items-center! justify-center"}`}
+    >
+      <DashboardWrapper className="md:w-2/3">
+        {cart.itemsCount > 0 && (
+          <div className="lg:col-span-8 space-y-3.5">
+            {cart.items.map((item) => (
+              <CartItem key={item.cartItemId} data={item} isFavorite={false} />
+            ))}
+          </div>
+        )}
+        {items.length === 0 && (
+          <Dummy icon={ShoppingBag} text="Your cart is empty" />
+        )}
+      </DashboardWrapper>
+      <SellMenu cart={cart} payments={payments} />
+    </div>
+  );
+}
