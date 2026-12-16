@@ -53,7 +53,7 @@ export default function Description({
           onClick={async () => {
             if (!userData) return;
 
-            addLastSeen(userData.id, data.id);
+            await addLastSeen(userData.id, data.id);
           }}
         >
           <p className="md:hidden">

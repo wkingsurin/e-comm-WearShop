@@ -8,7 +8,7 @@ import {
 import { IColorOption } from "@/types/store/ui.types";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 interface IProps {
   images: IColorOption["images"];
@@ -16,6 +16,9 @@ interface IProps {
 
 export default function ProductCarousel({ images }: IProps) {
   const [api, setApi] = useState<CarouselApi>();
+
+  const pointerStart = useRef<{ x: number; y: number } | null>(null);
+  const isDragging = useRef(false);
 
   const scrollSnaps = api?.scrollSnapList() ?? [];
   const scrollPrev = api?.scrollPrev;
@@ -35,6 +38,36 @@ export default function ProductCarousel({ images }: IProps) {
     setCanScrollPrev(emblaApi.canScrollPrev());
     setCanScrollNext(emblaApi.canScrollNext());
   }, []);
+
+  const handlePointerDown = (event: React.PointerEvent) => {
+    pointerStart.current = {
+      x: event.clientX,
+      y: event.clientY,
+    };
+
+    isDragging.current = false;
+  };
+
+  const handlePointerMove = (event: React.PointerEvent) => {
+    if (!pointerStart.current) return;
+
+    const deltaX = Math.abs(event.clientX - pointerStart.current.x);
+    const deltaY = Math.abs(event.clientY - pointerStart.current.y);
+
+    if (deltaX > 5 || deltaY > 5) {
+      isDragging.current = true;
+    }
+  };
+
+  const handleClick = (event: React.MouseEvent) => {
+    if (isDragging.current) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+
+    isDragging.current = false;
+    pointerStart.current = null;
+  };
 
   useEffect(() => {
     if (!api) return;
@@ -58,13 +91,18 @@ export default function ProductCarousel({ images }: IProps) {
   return (
     <div className="relative w-full h-full rounded-2xl overflow-hidden">
       <Carousel
-        onClick={(e) => e.stopPropagation()}
         setApi={setApi}
         opts={{ align: "start", containScroll: "trimSnaps", loop: true }}
         orientation="horizontal"
         className="group/product-carousel h-full flex"
       >
-        <CarouselContent className="w-full h-full -ml-0">
+        <CarouselContent
+          className="w-full h-full -ml-0"
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={() => {}}
+          onClick={handleClick}
+        >
           {images.map((image, index) => (
             <CarouselItem
               key={image.id}
