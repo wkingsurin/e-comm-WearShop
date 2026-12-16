@@ -13,7 +13,7 @@ export default function OrderMenu({ data }: { data: IOrder }) {
   );
 
   return (
-    <div className="flex justify-between gap-4 md:gap-0 w-full">
+    <div className="flex justify-between gap-4 md:gap-0 w-full pb-4">
       <div className="flex flex-col md:flex-row items-start md:items-center gap-2 md:gap-5">
         <OrderStatus status={data.status} />
         <OrderNumber orderNumber={data.orderNumber} />

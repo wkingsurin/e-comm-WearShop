@@ -25,11 +25,11 @@ export default function OrderPageSkeleton() {
     <DashboardWrapper>
       <div className="relative flex flex-col md:flex-row items-start gap-6 w-full">
         <div className="flex flex-col gap-5 w-full md:w-2/3">
-          <Skeleton className="min-h-[121px] rounded-3xl!" />
-          <div className="rounded-3xl bg-[#F9FAFB] border border-[#F3F4F6] p-6">
+          <Skeleton className="min-h-[229px] md:min-h-[121px] rounded-3xl! border border-[#E5E7EB]" />
+          <div className="rounded-3xl bg-[#F9FAFB] border border-[#F3F4F6] px-3 pt-4 pb-3 md:p-6">
             <div className="flex items-center justify-between gap-2 mb-4">
               <h2 className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
-                Информаци о доставке
+                Доставка
               </h2>
 
               <button
@@ -47,13 +47,13 @@ export default function OrderPageSkeleton() {
                 return (
                   <Skeleton
                     key={item}
-                    className="min-h-21 p-3.5 rounded-2xl! border border-transparent flex items-start gap-3"
+                    className="min-h-16 md:min-h-21 p-3.5 rounded-2xl! border border-transparent flex items-start gap-3"
                   />
                 );
               })}
             </div>
           </div>
-          <div className="rounded-3xl bg-[#F9FAFB] border border-[#F3F4F6] p-6">
+          <div className="rounded-3xl bg-[#F9FAFB] border border-[#F3F4F6] px-3 pb-3 pt-4 md:p-6">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-1.5">
                 <h2 className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">

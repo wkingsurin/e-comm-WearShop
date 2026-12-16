@@ -23,6 +23,7 @@ export default function Shipping({
   const handleChange = () =>
     openDialog({
       title: "Адрес доставки",
+      subtitle: "Обновите страну, почтовый индекс и адрес доставки",
       content: <ShippingForm initialValues={shippingData} />,
     });
 

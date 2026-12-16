@@ -103,15 +103,18 @@ export default function AccountClient() {
           {/* 1. Карточка личной информации */}
           <section className="flex flex-col gap-5 min-h-[176px] rounded-3xl bg-[#F9FAFB] border border-[#F3F4F6] p-3 pt-4 md:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-col md:flex-row items-start md:items-center gap-2.5">
+              <div className="flex items-center gap-2.5">
                 <h2 className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
                   Личные данные
                 </h2>
 
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECFDF5] text-[#059669]">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECFDF5] text-[#059669]">
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>Аутентификация: Email OTP</span>
-                </span>
+                  <span className="hidden md:block">
+                    Аутентификация: Email OTP
+                  </span>
+                  <span className="md:hidden">Email OTP</span>
+                </div>
               </div>
 
               <button
@@ -156,7 +159,7 @@ export default function AccountClient() {
           {/* 2. Карточка адреса доставки по умолчанию */}
           <section className="flex flex-col gap-5 min-h-[176px] rounded-3xl bg-[#F9FAFB] border border-[#F3F4F6] p-3 pt-4 md:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
+              <div className="flex flex-col gap-0.5">
                 <h2 className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
                   Базовая информация о доставке
                 </h2>
@@ -189,7 +192,9 @@ export default function AccountClient() {
                   <span
                     className={`text-xs ${profile.address.street ? "font-bold text-[#111827]" : "font-medium text-[#9CA3AF]"} block mt-0.5`}
                   >
-                    {profile.address.street ?? "Не указано"}
+                    {profile.address.street
+                      ? profile.address.street
+                      : "Не указано"}
                   </span>
                 </div>
               </div>
@@ -227,7 +232,9 @@ export default function AccountClient() {
                   <span
                     className={`text-xs ${profile.address.postalCode ? "font-bold text-[#111827]" : "font-medium text-[#9CA3AF]"} block mt-0.5`}
                   >
-                    {profile.address.postalCode ?? "Не указано"}
+                    {profile.address.postalCode
+                      ? profile.address.postalCode
+                      : "Не указано"}
                   </span>
                 </div>
               </div>

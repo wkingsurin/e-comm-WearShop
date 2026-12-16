@@ -8,6 +8,7 @@ import { useUpdateQunatity } from "@/features/cart/hooks/use-update-quantity";
 import { Button } from "@/components/ui/button";
 import { formatMoney } from "@/lib/money";
 import Counter from "@/components/shared/counter";
+import Image from "next/image";
 
 export default function CartItem({ data }: ICartItemProps) {
   const openConfirm = useUIStore((s) => s.openConfirm);
@@ -42,9 +43,11 @@ export default function CartItem({ data }: ICartItemProps) {
     >
       <div className="flex items-center gap-4 min-w-0">
         <div className="w-24 h-28 rounded-2xl bg-white flex items-center justify-center shrink-0 border border-[#F3F4F6]">
-          <img
+          <Image
             src={data.image}
             alt={data.title}
+            width={94}
+            height={110}
             className="w-full h-full object-cover rounded-2xl"
           />
         </div>
@@ -54,7 +57,10 @@ export default function CartItem({ data }: ICartItemProps) {
             {data.brandName}
           </span>
           <h2 className="text-sm font-semibold text-[#111827] truncate mt-0.5">
-            <a href="#" className="hover:underline">
+            <a
+              href={`/products/${data.slug}?color=${data.selectedColor.value.toLowerCase()}&size=${data.selectedSize}`}
+              className="hover:underline"
+            >
               {data.title.length > 30
                 ? `${data.title.slice(0, 30).trim()}...`
                 : data.title}

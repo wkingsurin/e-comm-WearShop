@@ -15,7 +15,7 @@ export default async function ProductPage({ params }: IProps) {
   if (!product) return;
 
   return (
-    <div className="flex flex-col gap-30 mb-[90px]">
+    <div className="flex flex-col gap-30 mb-[90px] max-w-[1280px] w-full">
       <ProductClient key={productSlug} product={product} />
       <LastSeenSection />
     </div>

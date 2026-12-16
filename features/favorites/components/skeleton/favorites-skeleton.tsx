@@ -7,8 +7,13 @@ export default function FavoritesSkeleton() {
     <DashboardWrapper>
       <FavoritesPageTitleBlock quantity={0} />
 
-      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-1 lg:gap-5">
+      <div className="hidden md:grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-1 lg:gap-5">
         {[1, 2, 3, 4, 5].map((item) => {
+          return <ProductCardSkeleton key={item} />;
+        })}
+      </div>
+      <div className="md:hidden grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-1 lg:gap-5">
+        {[1, 2].map((item) => {
           return <ProductCardSkeleton key={item} />;
         })}
       </div>

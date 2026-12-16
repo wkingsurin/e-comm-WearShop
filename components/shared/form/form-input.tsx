@@ -30,7 +30,7 @@ export default function FormInput({
 
   return (
     <div
-      className={`group/input flex flex-col items-start gap-1.5 w-full ${className}`}
+      className={`group/label flex flex-col items-start gap-1.5 w-full ${className}`}
     >
       <div className="flex gap-1.5">
         <Label htmlFor={id} className="font-semibold text-[#374151]">
@@ -40,7 +40,7 @@ export default function FormInput({
           <span className="text-xs text-destructive font-medium">{error}</span>
         )}
       </div>
-      <div className="relative flex items-center justify-between w-full hover:shadow-[0_0_12px_-3px_rgba(0,0,0,.10)]">
+      <div className="group/input relative flex items-center justify-between w-full">
         <Icon className="size-4 text-[#6B7280] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
         <Input
           {...register(name)}

@@ -57,7 +57,12 @@ export function FavoritesClient({ initialData }: Props) {
           </>
         )}
         {favorites.length === 0 && (
-          <Dummy icon={Heart} text="У вас ещё нет избранного" />
+          <Dummy
+            icon={Heart}
+            title="У вас ещё нет избранного"
+            subtitle="Загляните в каталог, чтобы выбрать новинки"
+            className="col-span-full min-h-[376px]!"
+          />
         )}
       </div>
     </DashboardWrapper>

@@ -32,6 +32,9 @@ export default function Delivery() {
     address: string;
     postalCode: string;
   }) {
+    if (!data.city || !data.address || !data.postalCode) {
+      return 'Не указан';
+    }
     return `${data.city}, ${data.address}, ${data.postalCode}`;
   }
 
@@ -55,9 +58,9 @@ export default function Delivery() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {isPending ? (
-          <Skeleton className="min-h-21 p-3.5 rounded-2xl! border border-transparent flex items-start gap-3" />
+          <Skeleton className="min-h-16 md:min-h-21 p-3.5 rounded-2xl! border border-transparent flex items-start gap-3" />
         ) : (
-          <div className="min-h-21 p-3.5 rounded-2xl bg-white border border-[#F3F4F6] flex items-start gap-3">
+          <div className="min-h-16 md:min-h-21 p-3.5 rounded-2xl bg-white border border-[#F3F4F6] flex items-start gap-3">
             <div className="w-8 h-8 rounded-full bg-[#F3F4F6] flex items-center justify-center shrink-0">
               <User className="w-4 h-4 text-[#4B5563]" />
             </div>
@@ -73,7 +76,7 @@ export default function Delivery() {
         )}
 
         {isPending ? (
-          <Skeleton className="min-h-21 p-3.5 rounded-2xl! border border-transparent flex items-start gap-3" />
+          <Skeleton className="min-h-16 md:min-h-21 p-3.5 rounded-2xl! border border-transparent flex items-start gap-3" />
         ) : (
           <div className="p-3.5 rounded-2xl bg-white border border-[#F3F4F6] flex items-start gap-3">
             <div className="w-8 h-8 rounded-full bg-[#F3F4F6] flex items-center justify-center shrink-0">
@@ -94,7 +97,7 @@ export default function Delivery() {
         )}
 
         {isPending ? (
-          <Skeleton className="min-h-21 p-3.5 rounded-2xl! border border-transparent flex items-start gap-3" />
+          <Skeleton className="min-h-16 md:min-h-21 p-3.5 rounded-2xl! border border-transparent flex items-start gap-3" />
         ) : (
           <div className="p-3.5 rounded-2xl bg-white border border-[#F3F4F6] flex items-start gap-3">
             <div className="w-8 h-8 rounded-full bg-[#F3F4F6] flex items-center justify-center shrink-0">

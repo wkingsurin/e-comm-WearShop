@@ -79,7 +79,10 @@ export default function DigitField({ name }: IDigitFieldProps) {
           };
 
           return (
-            <div className="flex gap-3" onPaste={handlePaste}>
+            <div
+              className="grid grid-cols-6 gap-2 sm:gap-2.5"
+              onPaste={handlePaste}
+            >
               {Array.from({ length: 6 }).map((_, index) => {
                 const char = value[index] || "";
 
@@ -94,9 +97,11 @@ export default function DigitField({ name }: IDigitFieldProps) {
                     pattern="[0-9]*"
                     maxLength={1}
                     value={char}
+                    aria-label={`Цифра ${index + 1}`}
+                    placeholder="•"
                     onChange={(e) => handleInputChange(e, index)}
                     onKeyDown={(e) => handleKeyDown(e, index)}
-                    className="items-center justify-center w-10 px-[14px]"
+                    className="w-full h-12 sm:h-13 rounded-2xl bg-white border border-[#E5E7EB] text-center font-mono text-base sm:text-lg font-bold text-[#111827] placeholder:text-[#D1D5DB] focus:border-[#111827] focus:ring-2 focus:ring-[#111827]/10 focus:outline-none transition-all"
                   />
                 );
               })}

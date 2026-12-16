@@ -13,7 +13,8 @@ import { Button } from "@/components/ui/button";
 import FormInput from "@/components/shared/form/form-input";
 import { queryKeys } from "@/lib/react-query/query-keys";
 import { useQueryClient } from "@tanstack/react-query";
-import { Mail } from "lucide-react";
+import { ArrowRight, Mail, Pencil, RotateCw, ShieldCheck } from "lucide-react";
+import Link from "next/link";
 
 interface IEmail {
   email: string;
@@ -134,60 +135,127 @@ export default function OTPAuthForm() {
           {serverError}
         </p>
       )}
-      <FormProvider {...methods}>
-        <Form onSubmit={methods.handleSubmit(onSubmit)}>
-          <div className="flex flex-col items-center gap-10 max-w-[480px] w-full p-6 rounded-xl bg-white">
-            <div className="flex flex-col items-center gap-4 w-full">
-              <span className="text-lg text-center font-medium leading-md tracking-wider">
-                {step === 1 ? "SIGN IN / REGISTRATION" : "CONFIRMATION"}
-              </span>
-              <hr className="w-full bg-[#E5E7EB]" />
-              {step === 2 && (
-                <div className="flex items-center gap-4">
-                  <p className="text-md tracking-wider leading-md text-black/50">
-                    Код отправен на {userEmail}
-                  </p>
-                  <Button
-                    onClick={handleBackToStepOne}
-                    variant="link"
-                    className="hover:no-underline text-md text-black/75 hover:text-black h-auto w-auto p-0"
-                  >
-                    Поменять почту
-                  </Button>
-                </div>
-              )}
+
+      <div className="w-full max-w-[420px] mx-auto my-8">
+        <section className="rounded-3xl bg-[#F9FAFB] border border-[#F3F4F6] p-6 sm:p-8">
+          <div className="text-center mb-6">
+            <h1 className="inline-block text-sm font-extrabold tracking-widest uppercase text-[#111827] mb-4">
+              WEAR SHOP
+            </h1>
+
+            <div className="mb-5">
+              <h1 className="text-xl font-bold tracking-tight text-[#111827]">
+                {step === 1 ? "Вход или регистрация" : "Подтверждение"}
+              </h1>
+
+              <p className="text-xs text-[#6B7280] mt-1.5 leading-relaxed">
+                {step === 1
+                  ? "Введите электронную почту — мы отправим одноразовый код для входа без пароля"
+                  : "Мы отправили 6-значный код на вашу почту"}
+              </p>
             </div>
 
-            <div className="flex flex-col items-center w-full gap-5">
+            {step === 2 && (
+              <div className="mb-6 px-3.5 py-2.5 rounded-2xl bg-white border border-[#E5E7EB] flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-[#111827] truncate">
+                  {userEmail}
+                </span>
+
+                <Button
+                  type="button"
+                  onClick={handleBackToStepOne}
+                  className="inline-flex items-center gap-1 h-auto px-2.5 py-1 rounded-full bg-[#F3F4F6] text-[11px] font-semibold text-[#374151] hover:bg-[#E5E7EB] hover:text-[#111827] shrink-0 transition-colors cursor-pointer"
+                >
+                  <Pencil className="size-3" />
+                  <span>Изменить</span>
+                </Button>
+              </div>
+            )}
+          </div>
+
+          <FormProvider {...methods}>
+            <Form
+              onSubmit={methods.handleSubmit(onSubmit)}
+              className="space-y-4"
+            >
               {step === 1 && (
                 <FormInput
                   name="email"
                   label="Почта"
-                  props={{ id: "email", type: " email" }}
+                  props={{
+                    id: "email",
+                    type: " email",
+                    placeholder: "name@example.com",
+                  }}
                   icon={Mail}
                 />
               )}
 
               {step === 2 && (
-                <div className="flex flex-col items-center gap-3">
-                  <p className="text-md tracking-wider leading-md text-black/75">
+                <div className="flex flex-col items-center">
+                  <p className="block text-center text-xs font-semibold text-[#374151] mb-3">
                     Введите код подтверждения
                   </p>
                   <DigitField name="code" />
                 </div>
               )}
 
-              <Button type="submit" className="w-[240px]">
-                {methods.formState.isSubmitting
-                  ? "Загрузка..."
-                  : step === 1
-                    ? "Код отправлен"
-                    : "Подтвердить и войти"}
+              <Button
+                type="submit"
+                className="w-[240px] w-full h-11 px-5 rounded-full bg-[#111827] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#1F2937] active:scale-[0.99] transition-all cursor-pointer"
+              >
+                {methods.formState.isSubmitting ? (
+                  "Загрузка..."
+                ) : step === 1 ? (
+                  <>
+                    Отправить код <ArrowRight className="size-4" />
+                  </>
+                ) : (
+                  <>
+                    Авторизоваться и войти <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
               </Button>
+
+              {step === 2 && (
+                <Button
+                  type="button"
+                  variant="link"
+                  className="inline-flex items-center gap-1.5 h-6 text-xs font-medium text-[#6B7280] hover:text-[#111827] hover:no-underline transition-colors cursor-pointer"
+                >
+                  <RotateCw className="w-3.5 h-3.5" />
+                  <span>Отправить код повторно через 00:45</span>
+                </Button>
+              )}
+            </Form>
+          </FormProvider>
+
+          <div className="mt-6 pt-5 border-t border-[#E5E7EB]/80 space-y-2.5 text-center">
+            <div className="inline-flex items-center justify-center gap-1.5 text-[11px] font-medium text-[#059669]">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>Быстрый вход по коду из письма (Email OTP)</span>
             </div>
+
+            <p className="text-[11px] text-[#6B7280] leading-relaxed">
+              Продолжая, вы соглашаетесь с{" "}
+              <Link
+                href="#"
+                className="underline underline-offset-2 hover:text-[#111827] transition-colors"
+              >
+                условиями использования
+              </Link>{" "}
+              и{" "}
+              <Link
+                href="#"
+                className="underline underline-offset-2 hover:text-[#111827] transition-colors"
+              >
+                политикой конфиденциальности
+              </Link>
+              .
+            </p>
           </div>
-        </Form>
-      </FormProvider>
+        </section>
+      </div>
     </div>
   );
 }

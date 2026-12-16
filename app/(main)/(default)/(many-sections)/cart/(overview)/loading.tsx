@@ -37,7 +37,9 @@ export default function CartLoading() {
           <DashboardWrapper>
             <CartTitleBlock authorized={status === "authenticated"} disabled />
 
-            <CartSkeleton />
+            <div className="flex items-start w-full min-h-[430px]">
+              <CartSkeleton />
+            </div>
           </DashboardWrapper>
         </div>
       </Container>

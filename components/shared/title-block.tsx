@@ -21,7 +21,7 @@ export default function TitleBlock({
           title
         )}
 
-        {!!quantity && quantity != 0 && (
+        {!!quantity && (
           <span className="flex items-center justify-center px-2.5 py-0.5 text-xs font-semibold bg-[#F3F4F6] text-[#4B5563] rounded-full">
             {quantity}
           </span>

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 
 export default function CartItemSkeleton() {
   return (
-    <article className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-3xl bg-[#F9FAFB] border border-transparent">
+    <article className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-3xl bg-[#F9FAFB] border border-[#f3f4f6]">
       <div className="flex items-center gap-4 min-w-0">
         <ImageSkeleton className="w-24 h-28 rounded-2xl! border border-transparent" />
 

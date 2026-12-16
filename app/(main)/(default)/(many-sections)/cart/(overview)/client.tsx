@@ -57,7 +57,12 @@ export default function CartClient({
           </div>
         )}
         {items.length === 0 && (
-          <Dummy icon={ShoppingBag} text="Your cart is empty" />
+          <Dummy
+            icon={ShoppingBag}
+            title="В корзине пока пусто"
+            subtitle="Загляните в каталог, чтобы выбрать новинки, или добавьте товары из сохранённого списка"
+            type="cart"
+          />
         )}
       </DashboardWrapper>
       <SellMenu cart={cart} payments={payments} />

@@ -3,6 +3,7 @@ import SummaryHeading from "./summary-heading";
 import TotalPrice from "./total-price";
 import { IPriceLabel } from "@/types/components/widgets/summary.types";
 import Promocode from "./promocode";
+import EmptyCartSummary from "@/app/(main)/(default)/(many-sections)/cart/(overview)/summary-dummy";
 
 interface ISummary {
   title: string;
@@ -26,12 +27,10 @@ export default function Summary({
   return (
     <div className="flex flex-col gap-5 w-full">
       <div
-        className={`flex flex-col ${isEmpty ? "gap-3" : "gap-4"} min-h-[122px] bg-[#F9FAFB] border-[1px] border-[#F3F4F6] rounded-2xl px-3 py-6 md:p-6 transition-brand`}
+        className={`flex flex-col ${isEmpty ? "gap-3" : "gap-4"} min-h-[122px] bg-[#F9FAFB] border-[1px] border-[#F3F4F6] rounded-2xl px-3 py-6 md:p-6`}
       >
         {isEmpty ? (
-          <span className="w-full py-2 rounded-md bg-black/5 tracking-wide text-black/75 text-center">
-            Добавьте товары, что-бы оформить заказ
-          </span>
+          <EmptyCartSummary />
         ) : (
           <>
             <SummaryHeading title={title} />

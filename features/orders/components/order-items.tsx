@@ -5,19 +5,18 @@ import DummyItem from "./dummy-item";
 
 export default function OrderItems({
   data,
+  limit,
 }: {
   data: IOrder["items"];
+  limit: number;
   currency: string;
 }) {
   const { data: favorites = {} } = useFavoritesMap();
 
-  const LIMIT_AMOUNT = 5;
-
-  const shortData =
-    data.length > LIMIT_AMOUNT ? [...data].splice(0, LIMIT_AMOUNT - 1) : data;
+  const shortData = data.length > limit ? [...data].splice(0, limit - 1) : data;
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
+    <div className="relative grid grid-cols-1 md:grid-cols-5 gap-3">
       {shortData.map((item) => {
         return (
           <OrderItem
@@ -28,8 +27,12 @@ export default function OrderItems({
           />
         );
       })}
-      {data.length > LIMIT_AMOUNT && (
-        <DummyItem restItemsAmount={data.length - shortData.length} />
+      {data.length > limit && (
+        <DummyItem
+          restItemsAmount={data.length - shortData.length}
+          limitItemData={data[limit - 1]}
+          isFavorite={!!favorites[data[limit - 1].id]}
+        />
       )}
     </div>
   );

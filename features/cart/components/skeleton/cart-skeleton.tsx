@@ -5,7 +5,8 @@ import SellMenuSkeleton from "./sell-menu-skeleton";
 export default function CartSkeleton() {
   return (
     <div
-      className={`relative flex flex-col md:flex-row items-start gap-5 h-[430px] overflow-hidden`}
+      aria-label="cart-sekeleton"
+      className={`relative flex flex-col md:flex-row items-start gap-5 w-full h-[430px] overflow-hidden`}
     >
       <DashboardWrapper className="md:w-2/3">
         {

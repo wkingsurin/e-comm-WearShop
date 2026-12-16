@@ -93,7 +93,7 @@ export default function ProductClient({ product }: IProps) {
   return (
     <>
       <Container>
-        <div className="flex flex-col gap-4 px-1 md:px-0">
+        <div className="flex flex-col gap-4 px-1 md:px-0 w-full">
           <div className="flex flex-col lg:flex-row gap-5 min-h-[545px] md:min-h-[640px]">
             <div className="hidden md:block w-1/2 h-[545px] md:h-[640px]">
               <GalleryDesktop

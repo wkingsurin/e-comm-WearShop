@@ -1,6 +1,7 @@
 import { ICartItem } from "@/features/cart/types";
 import { formatMoney } from "@/lib/money";
 import Image from "next/image";
+import Link from "next/link";
 
 interface Props {
   data: ICartItem;
@@ -27,11 +28,14 @@ export default function ShipItem({ data }: Props) {
       </div>
 
       <div className="min-w-0 flex-1">
-        <h3 className="text-xs font-semibold text-[#111827] truncate">
+        <Link
+          href={`/products/${data.slug}?color=${data.selectedColor.value.toLowerCase()}&size=${data.selectedSize}`}
+          className="text-xs font-semibold text-[#111827] truncate hover:underline"
+        >
           {data.title.length > 30
             ? data.title.slice(0, 30).trim() + "..."
             : data.title}
-        </h3>
+        </Link>
         <div className="text-[11px] text-[#6B7280] mt-0.5">
           {data.selectedColor.value} · {data.selectedSize}
         </div>

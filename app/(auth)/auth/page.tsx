@@ -8,10 +8,8 @@ export default async function SignIn() {
     <Main>
       <Section>
         <Container>
-          <div className="relative flex flex-col items-center w-full">
-            <div className="absolute top-10 flex justify-center w-full">
-              <OTPAuthForm />
-            </div>
+          <div className="relative flex  items-center w-full">
+            <OTPAuthForm />
           </div>
         </Container>
       </Section>

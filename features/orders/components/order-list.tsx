@@ -9,7 +9,7 @@ interface OrderListProps {
 
 export default function OrderList({ data }: OrderListProps) {
   return (
-    <>
+    <div className="flex flex-col gap-4 min-h-[458px]">
       {data.length > 0 && (
         <>
           {data.map((order) => {
@@ -17,7 +17,13 @@ export default function OrderList({ data }: OrderListProps) {
           })}
         </>
       )}
-      {data.length === 0 && <Dummy icon={Package} text="У ещё вас нет заказов" />}
-    </>
+      {data.length === 0 && (
+        <Dummy
+          icon={Package}
+          title="У ещё вас нет заказов"
+          subtitle="Загляните в каталог, чтобы выбрать новинки"
+        />
+      )}
+    </div>
   );
 }

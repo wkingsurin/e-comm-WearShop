@@ -15,7 +15,7 @@ export default function LastSeenSkeleton() {
     <Section>
       <Container className="h-[441px]">
         <div className="flex flex-col gap-5">
-          <div className="flex flex-col gap-4 md:gap-0 md:flex-row items-start md:items-center justify-between px-2 md:px-0!">
+          <div className="flex flex-col gap-4 md:gap-0 md:flex-row items-start md:items-center justify-between">
             <TitleBlock title="Последние просмотренные" />
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-1 lg:gap-5">

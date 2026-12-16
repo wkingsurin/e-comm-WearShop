@@ -34,33 +34,33 @@ export default function ShippingForm({
       onSubmit={onSubmit}
       className="flex flex-col gap-5 items-end w-full"
     >
-      <div className="flex flex-col gap-3 w-full">
+      <div className="grid grid-cols-2 gap-3 w-full">
         <FormInput
           name="address"
-          label="Address"
-          props={{ id: "address", type: "text" }}
+          label="Улица"
+          props={{ id: "address", type: "text", className: "col-span-2" }}
           icon={MapPinHouse}
         />
         <FormInput
           name="country"
-          label="Country"
+          label="Страна"
           props={{ id: "country", type: "text" }}
           icon={Globe}
         />
         <FormInput
-          name="city"
-          label="City"
-          props={{ id: "city", type: "text" }}
-          icon={MapPin}
-        />
-        <FormInput
           name="postalCode"
-          label="Postal code"
+          label="Почтовый индекс"
           props={{
             id: "postalCode",
             type: "text",
           }}
           icon={PackageCheck}
+        />
+        <FormInput
+          name="city"
+          label="Город"
+          props={{ id: "city", type: "text", className: "col-span-2" }}
+          icon={MapPin}
         />
       </div>
       <div className="w-full pt-4 mt-2 border-t border-[#F3F4F6] flex items-center justify-end gap-2.5">

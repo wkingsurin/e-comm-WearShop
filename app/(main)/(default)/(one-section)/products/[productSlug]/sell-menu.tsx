@@ -56,11 +56,15 @@ export default function SellMenu({
       setTimeout(() => {
         reset();
       }, 1500);
+    } finally {
+      setTimeout(() => {
+        reset();
+      }, 1500);
     }
   };
 
   return (
-    <div className="hidden md:flex relative lg:sticky lg:top-[154px] flex-col gap-5 flex-1 p-6 bg-[#F9FAFB] border-[1px] border-[#F3F4F6] rounded-2xl transition-brand">
+    <div className="hidden md:flex relative lg:sticky lg:top-[134px] flex-col gap-5 flex-1 p-6 bg-[#F9FAFB] border-[1px] border-[#F3F4F6] rounded-2xl transition-brand">
       <div className="flex flex-col gap-5 min-h-[188px] rounded-xl [&>*:not(:first-child)]:border-t [&>*:not(:first-child)]:border-[#E5E7EB] [&>*:not(:first-child)]:pt-4">
         <div className="flex items-end justify-between">
           <div className="flex flex-col">
@@ -96,8 +100,14 @@ export default function SellMenu({
               <Counter
                 quantity={quantity}
                 stock={currentVariant.stock}
-                increment={incrementItem}
-                decrement={decrementItem}
+                increment={() => {
+                  incrementItem();
+                  reset();
+                }}
+                decrement={() => {
+                  decrementItem();
+                  reset();
+                }}
               />
             </div>
           </div>

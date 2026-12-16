@@ -3,7 +3,10 @@ import { IColorOption } from "../../store/ui.types";
 
 export interface IDummyProps {
   icon: LucideIcon;
-  text: string;
+  title: string;
+  subtitle: string;
+  className?: string;
+  type?: "favorites" | "cart" | "orders";
 }
 
 export interface IHeartButtonProps {
