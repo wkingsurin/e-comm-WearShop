@@ -63,8 +63,10 @@ export default function Description({
 
   const defaultSize = currentVariant.attributes.size;
 
+  console.log(`[colors]:`, colors)
+
   return (
-    <div className="flex flex-col gap-6 flex-1 [&>*:not(:first-child)]:border-t [&>*:not(:first-child)]:border-[#F3F4F6] [&>*:not(:first-child)]:pt-5 px-3 md:px-0">
+    <div className="flex flex-col gap-6 flex-1 w-full [&>*:not(:first-child)]:border-t [&>*:not(:first-child)]:border-[#F3F4F6] [&>*:not(:first-child)]:pt-5 px-3 md:px-0">
       <div className="flex flex-col gap-1 justify-between">
         <div className="lg:hidden flex gap-1 items-center">
           <span className="text-lg font-bold leading-base text-[#111827]">

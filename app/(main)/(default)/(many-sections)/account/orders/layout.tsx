@@ -8,9 +8,9 @@ interface IProps {
 export default async function DetailsLayout({ children }: IProps) {
   const user = await getCurrentUser();
 
-  if (!user) {
-    redirect("/auth");
-  }
+  // if (!user) {
+  //   redirect("/auth");
+  // }
 
   return (
     <div className="flex items-start gap-4">

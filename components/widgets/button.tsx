@@ -23,17 +23,18 @@ const config = {
 
 interface IProps {
   state: "idle" | "pending" | "success" | "error";
+  disabled?: boolean;
   onClick: () => {};
 }
 
-export default function ButtonToCart({ state, onClick }: IProps) {
+export default function ButtonToCart({ state, disabled, onClick }: IProps) {
   const Icon = config[state].icon;
   const text = config[state].text;
 
   return (
     <Button
       className={`flex-1 bg-[#111827] rounded-full text-white text-xs font-semibold hover:bg-[#111827] ${config[state].className}`}
-      disabled={state !== "idle"}
+      disabled={disabled || state !== "idle"}
       onClick={onClick}
     >
       <Icon className="size-4 stroke-[2px]" />

@@ -10,6 +10,7 @@ import CartItem from "@/features/cart/components/cart-item";
 import ProtectedState from "@/components/shared/protected-state";
 import CartSkeleton from "@/features/cart/components/skeleton/cart-skeleton";
 import { ICart } from "@/features/cart/types";
+import CartTitleBlock from "./title-block";
 
 export default function CartClient({
   payments,
@@ -30,12 +31,15 @@ export default function CartClient({
   if (!authorized) {
     return (
       <div
-        className={`flex ${!authorized && "items-center justify-center min-h-[598px]"} w-full`}
+        className={`relative flex ${!authorized && "items-center justify-center"} w-full md:min-h-[430px] rounded-3xl overflow-hidden`}
       >
-        <ProtectedState
-          icon={Lock}
-          description="Войдите, что-бы сохранить свою корзину, отслеживать заказы и быстро совершать покупки"
-        />
+        <CartSkeleton className="absolute!" />
+        <div className="z-100 bg-[#111827]/5 backdrop-blur-[4px] flex items-center justify-center w-full h-full min-h-[430px] rounded-3xl">
+          <ProtectedState
+            icon={Lock}
+            description="Войдите, что-бы сохранить свою корзину, отслеживать заказы и быстро совершать покупки"
+          />
+        </div>
       </div>
     );
   }

@@ -64,8 +64,8 @@ export default function SellMenu({
   };
 
   return (
-    <div className="hidden md:flex relative lg:sticky lg:top-[134px] flex-col gap-5 flex-1 p-6 bg-[#F9FAFB] border-[1px] border-[#F3F4F6] rounded-2xl transition-brand">
-      <div className="flex flex-col gap-5 min-h-[188px] rounded-xl [&>*:not(:first-child)]:border-t [&>*:not(:first-child)]:border-[#E5E7EB] [&>*:not(:first-child)]:pt-4">
+    <div className="hidden md:flex relative lg:sticky lg:top-[134px] flex-col gap-5 flex-1 min-h-[145px] p-6 bg-[#F9FAFB] border-[1px] border-[#F3F4F6] rounded-2xl transition-brand">
+      <div className="flex flex-col gap-5 rounded-xl [&>*:not(:first-child)]:border-t [&>*:not(:first-child)]:border-[#E5E7EB] [&>*:not(:first-child)]:pt-4">
         <div className="flex items-end justify-between">
           <div className="flex flex-col">
             {currentVariant.discount !== null && (
@@ -94,7 +94,7 @@ export default function SellMenu({
           </div>
         </div>
         <div className="flex flex-col gap-[10px]">
-          <div className="flex flex-col gap-2">
+          {currentVariant.stock > 0 && (
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-[#4B5563]">Кол-во</span>
               <Counter
@@ -110,10 +110,14 @@ export default function SellMenu({
                 }}
               />
             </div>
-          </div>
+          )}
           <div className="flex flex-col gap-2">
             <div className="relative flex gap-3">
-              <ButtonToCart state={state} onClick={handleAdd} />
+              <ButtonToCart
+                state={state}
+                onClick={handleAdd}
+                disabled={currentVariant.stock === 0}
+              />
               <HeartButton
                 productId={product.id}
                 isFavorite={isFavorite}

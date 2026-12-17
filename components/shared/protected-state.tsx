@@ -1,4 +1,4 @@
-import { Lock, LucideIcon } from "lucide-react";
+import { LucideIcon } from "lucide-react";
 import Link from "next/link";
 
 interface IProps {
@@ -17,19 +17,21 @@ export default function ProtectedState({
   const Icon = icon;
 
   return (
-    <div className="col-span-full flex flex-col justify-center items-center gap-2 w-full md:w-[480px] h-[280px] bg-white rounded-xl p-6">
-      <div className="flex flex-col items-center gap-3 font-medium tracking-wider">
-        <Icon className="size-6 stroke-[1px]" />
+    <div className="col-span-full flex flex-col justify-center items-center w-full md:w-[480px] md:h-[280px] min-h-[280px] bg-[#F9FAFB]/90 background-blur-[12px] border border-[#F3F4F6] rounded-3xl p-6 z-100">
+      <div className="flex flex-col items-center gap-4 text-base sm:text-lg font-bold text-center tracking-tight text-[#111827]">
+        <div className="w-14 h-14 rounded-full bg-white border border-[#F3F4F6] shadow-2xs flex items-center justify-center">
+          <Icon className="size-6 text-[#111827] stroke-[1.75]" />
+        </div>
         {title ? title : "Войдите, что-бы посмотреть страницу"}
       </div>
       {description && (
-        <p className="max-w-[240px] text-center tracking-wide text-black/75">
+        <p className="text-center text-xs text-[#6B7280] mt-1.5 leading-relaxed">
           {description}
         </p>
       )}
       <Link
         href="/auth"
-        className="flex items-center justify-center w-[240px] h-10 bg-black rounded-md text-white font-medium tracking-wide"
+        className="min-w-40 h-10 px-5 mt-6 rounded-full bg-[#111827] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#1F2937] active:scale-95 transition-all"
       >
         {buttonText}
       </Link>

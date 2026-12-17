@@ -6,27 +6,27 @@ import { userAgent } from "next/server";
 import { notFound } from "next/navigation";
 
 export default async function Categories() {
-    const ua = await headers();
-    const { device } = userAgent({ headers: ua });
+  const ua = await headers();
+  const { device } = userAgent({ headers: ua });
 
-    if (device.type !== "mobile") {
-        notFound();
-    }
+  if (device.type !== "mobile") {
+    notFound();
+  }
 
-    const categories: { id: string; label: string; href: string }[] = [
-        { id: "1", label: "All products", href: "/products" },
-        { id: "2", label: "Hoodies", href: "/products/hoodies" },
-        { id: "3", label: "Jeans", href: "/products/jeans" },
-        { id: "4", label: "T-Shirts", href: "/products/t-shirts" },
-        { id: "5", label: "Sneakers", href: "/products/sneakers" },
-        { id: "6", label: "Caps", href: "/products/caps" },
-    ];
+  const categories: { id: string; label: string; href: string }[] = [
+    { id: "1", label: "Все товары", href: "/products" },
+    { id: "2", label: "Худи", href: "/products/hoodies" },
+    { id: "3", label: "Джинсы", href: "/products/jeans" },
+    { id: "4", label: "Футболки", href: "/products/t-shirts" },
+    { id: "5", label: "Кросовки", href: "/products/sneakers" },
+    { id: "6", label: "Кепки", href: "/products/caps" },
+  ];
 
-    return (
-        <Section className="h-[calc(100dvh-76px-50px)] pt-0! pb-5!">
-            <Container className="h-full">
-                <CategoriesClient categories={categories} />
-            </Container>
-        </Section>
-    );
+  return (
+    <Section className="h-[calc(100dvh-48px-76px-35px)]">
+      <Container className="h-full">
+        <CategoriesClient categories={categories} />
+      </Container>
+    </Section>
+  );
 }

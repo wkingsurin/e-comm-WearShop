@@ -1,9 +1,8 @@
 import TitleBlock from "@/components/shared/title-block";
 import { Button } from "@/components/ui/button";
-import { ShoppingBag, Trash2 } from "lucide-react";
 
 interface PageTitleBlockProps {
-  quantity: number;
+  quantity?: number;
 }
 
 export default function FavoritesPageTitleBlock({ quantity }: PageTitleBlockProps) {

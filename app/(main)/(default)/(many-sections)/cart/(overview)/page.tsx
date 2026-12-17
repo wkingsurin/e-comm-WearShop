@@ -19,7 +19,7 @@ export default async function Cart() {
     <Section>
       <Container>
         <div className="flex flex-col gap-4">
-          <CartTitleBlock authorized={!!user} />
+          <CartTitleBlock authorized={!!user} disabled={!user} />
 
           <CartClient
             initialData={cart}

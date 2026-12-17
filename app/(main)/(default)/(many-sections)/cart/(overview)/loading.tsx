@@ -6,6 +6,8 @@ import Container from "@/components/shared/container";
 import { useSession } from "next-auth/react";
 import DashboardWrapper from "@/components/shared/dashboard-wrapper";
 import CartTitleBlock from "./title-block";
+import ProtectedState from "@/components/shared/protected-state";
+import { Lock } from "lucide-react";
 
 export default function CartLoading() {
   const { status } = useSession();
@@ -15,12 +17,20 @@ export default function CartLoading() {
       <Section>
         <Container>
           <div
-            className={`relative flex flex-col md:flex-row items-start gap-5 justify-center`}
+            className={`relative flex items-center justify-center w-full md:min-h-[430px] rounded-3xl overflow-hidden`}
           >
             <DashboardWrapper>
-              <CartTitleBlock authorized={false} />
+              <CartTitleBlock authorized={false} disabled />
 
-              <CartSkeleton />
+              <div className="relative flex flex-col items-center">
+                <CartSkeleton className="absolute!" />
+                <div className="z-100 bg-[#111827]/5 backdrop-blur-[4px] flex items-center justify-center w-full h-full min-h-[430px] rounded-3xl">
+                  <ProtectedState
+                    icon={Lock}
+                    description="Войдите, что-бы сохранить свою корзину, отслеживать заказы и быстро совершать покупки"
+                  />
+                </div>
+              </div>
             </DashboardWrapper>
           </div>
         </Container>
