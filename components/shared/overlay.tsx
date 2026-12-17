@@ -4,6 +4,7 @@ import { useUIStore } from "@/lib/store/ui.store";
 import { useEffect, useRef } from "react";
 import ConfirmModal from "../widgets/modal/confirm/confirm";
 import DialogModal from "../widgets/modal/dialog/dialog";
+import { usePathname } from "next/navigation";
 
 const MODAL_COMPONENTS = {
   QuickView: null,
@@ -14,6 +15,8 @@ const MODAL_COMPONENTS = {
 type ModalType = keyof typeof MODAL_COMPONENTS;
 
 export default function Overlay() {
+  const pathname = usePathname();
+
   const open = useUIStore((s) => s.overlay.open);
   const modalContentType = useUIStore(
     (s) => s.modal.contentType,
@@ -60,6 +63,10 @@ export default function Overlay() {
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [open, closeModal]);
+
+  useEffect(() => {
+    closeModal();
+  }, [pathname]);
 
   if (!open) return null;
 
